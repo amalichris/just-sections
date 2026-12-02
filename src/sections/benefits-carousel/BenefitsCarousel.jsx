@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import requireProps from '../requireProps'
 import './BenefitsCarousel.css'
@@ -11,6 +11,10 @@ const PRESENTATIONS = new Set(['card', 'unframed'])
 const MOBILE_LAYOUTS = new Set(['accordion', 'rail'])
 const MEDIA_VERTICAL_ALIGNMENTS = new Set(['bottom', 'top'])
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+const HOVER_POINTER_QUERY = '(hover: hover) and (pointer: fine)'
+// A pill selects only after the pointer rests on it this long, so sweeping
+// across the row on the way somewhere else does not flick through cards.
+const HOVER_SELECT_DELAY_MS = 90
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.length > 0
@@ -94,6 +98,14 @@ function hasValidItems(items, presentation) {
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION_QUERY).matches
+}
+
+function canHoverSelect(event) {
+  return (
+    (event.pointerType === 'mouse' || event.pointerType === 'pen') &&
+    typeof window !== 'undefined' &&
+    window.matchMedia(HOVER_POINTER_QUERY).matches
+  )
 }
 
 function MediaPanel({ item, className, eager }) {
@@ -204,8 +216,11 @@ export default function BenefitsCarousel({
   const [activeId, setActiveId] = useState(() => (itemsAreValid ? items[0].id : null))
   const tabListRef = useRef(null)
   const tabRefs = useRef(new Map())
+  const hoverTimer = useRef(null)
   const instanceId = useId().replaceAll(':', '')
   const titleId = `${id}-${instanceId}-title`
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), [])
 
   if (
     requireProps('BenefitsCarousel', {
@@ -259,6 +274,18 @@ export default function BenefitsCarousel({
     select(item.id)
     revealTab(item.id)
     if (focus) tabRefs.current.get(item.id)?.focus()
+  }
+
+  // Hover-capable fine pointers select a pill by resting on it. Focus stays
+  // where it is; keyboard and touch keep their own behaviour.
+  function handleTabPointerEnter(event, index) {
+    if (!canHoverSelect(event)) return
+    window.clearTimeout(hoverTimer.current)
+    hoverTimer.current = window.setTimeout(() => selectIndex(index), HOVER_SELECT_DELAY_MS)
+  }
+
+  function handleTabPointerLeave() {
+    window.clearTimeout(hoverTimer.current)
   }
 
   function handleTabKeyDown(event) {
@@ -345,6 +372,8 @@ export default function BenefitsCarousel({
                   aria-controls={panelId(item.id)}
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectIndex(index)}
+                  onPointerEnter={(event) => handleTabPointerEnter(event, index)}
+                  onPointerLeave={handleTabPointerLeave}
                 >
                   {item.label ?? item.title}
                 </button>

@@ -1,7 +1,7 @@
 # Benefits carousel plan
 
 - **Section ID:** `benefits-carousel`
-- **Revision:** `0.9`
+- **Revision:** `0.10`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page feature section; `mediaBackdrop` variant per item. First expected consumer is JustConvert's main landing page
 
@@ -187,3 +187,21 @@ nothing. Build, lint and pack audit pass: 82 package files, no dev/pages/docs/im
 Firefox is not exposed by the available browser connection; its rendering remains unverified.
 
 - **0.9:** added optional `items[].label` for short tab pills beside longer card headlines (JustEjari request, 2026-11-20). Content only, no visual change.
+
+## Hover to select and cross-dissolve — revision 0.10 (approved 2026-12-02)
+
+Owner request (JustConvert): on desktop, resting the pointer on a pill selects it, and the card
+change is smooth. Only for `(hover: hover) and (pointer: fine)` with a mouse or pen pointer, after
+a 90ms dwell so sweeping across the row does not flick through cards; leaving before then
+cancels. Hover never moves focus; keyboard, click and touch keep their behaviour, and
+`onInteraction` reports the change as the usual `item_selected`. The default card change becomes
+a cross-dissolve: the incoming card, stacked above, fades in over 400ms with
+`cubic-bezier(0.32, 0.72, 0, 1)` while the outgoing card holds, so the stage never dips to the
+page. Unframed cards have no fill, so they keep a crossfade (out 250ms, in 400ms after 100ms).
+Pill colours change over 300ms on the same curve. Reduced motion removes every transition; the
+content still changes. No prop change. This supersedes web §9's "incoming card uses the 200ms
+fade" for this section; the design-system record still needs the matching line.
+
+Acceptance: hover selects after the dwell in Chromium at 1440; focus stays on the page; the
+incoming card reaches full opacity in about 400ms while the outgoing stays opaque; unframed and
+reduced motion as above; build, lint and pack audit.

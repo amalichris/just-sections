@@ -198,8 +198,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 200ms ease-out,
-    color 200ms ease-out,
+    background-color 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 300ms cubic-bezier(0.32, 0.72, 0, 1),
     transform 100ms ease-out;
 }
 
@@ -237,13 +237,16 @@
   box-shadow: 0 0 0 1px var(--just-color-ring-warm);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 200ms ease-out, visibility 0s linear 200ms;
+  /* A cross-dissolve: the outgoing card holds until the incoming one,
+     stacked above it, has faded in, so the change never dips to the page. */
+  transition: opacity 0s linear 400ms, visibility 0s linear 400ms;
 }
 
 .benefits-carousel__card--selected {
+  z-index: 1;
   opacity: 1;
   visibility: visible;
-  transition: opacity 200ms ease-out, visibility 0s;
+  transition: opacity 400ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
 
 .benefits-carousel__text {
@@ -571,6 +574,12 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  /* No fill to cover the outgoing card, so it fades out while the next fades in. */
+  transition: opacity 250ms ease-out, visibility 0s linear 250ms;
+}
+
+.benefits-carousel--unframed .benefits-carousel__card--selected {
+  transition: opacity 400ms cubic-bezier(0.32, 0.72, 0, 1) 100ms, visibility 0s;
 }
 
 .benefits-carousel--unframed .benefits-carousel__text {
@@ -610,6 +619,8 @@
 @media (prefers-reduced-motion: reduce) {
   .benefits-carousel__card,
   .benefits-carousel__card--selected,
+  .benefits-carousel--unframed .benefits-carousel__card,
+  .benefits-carousel--unframed .benefits-carousel__card--selected,
   .benefits-carousel__tab,
   .benefits-carousel__arrow,
   .benefits-carousel__item button,

@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.28.0 — 2026-12-02
+
+### Sections
+- `benefits-carousel`: on desktop with a mouse or trackpad, resting on a pill for 90ms selects it
+  (no focus change); click, keyboard and touch are unchanged. The card change is now a 400ms
+  cross-dissolve, the new card fading in over the old one, and pills change colour over 300ms.
+  Unframed cards crossfade. Reduced motion stays instant. No configuration change.
+
+### Internal
+- `benefits-carousel` dossier revision 0.10. The design system's carousel record still names
+  the old 200ms fade.
+
 ## v1.27.2 — 2026-11-24
 
 ### Sections

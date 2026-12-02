@@ -1,7 +1,7 @@
 # Benefits carousel implementation prompt
 
 - **Section ID:** `benefits-carousel`
-- **Revision:** `0.9`
+- **Revision:** `0.10`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -78,3 +78,8 @@ unknown layout/media rejection, stable stage, no body overflow, keyboard tabs an
 complete wide screens and existing pointer/reduced-motion behavior; build/lint/package audit.
 
 Revision 0.9: render `item.label ?? item.title` in the tab pill only; validate `label` as an optional nonblank string.
+
+Revision 0.10: hover-capable fine pointers (mouse or pen, `(hover: hover) and (pointer: fine)`)
+select a pill after a 90ms dwell, cancelled on leave, without moving focus. Card change is a
+400ms cross-dissolve (incoming above, outgoing holds); unframed keeps a crossfade. Pills
+transition colour over 300ms. Reduced motion: no transitions. See plan.md, revision 0.10.
