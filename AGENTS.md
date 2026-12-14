@@ -11,12 +11,12 @@
 
 Build a library of reusable landing-page section components that can be composed and configured into high-converting product pages for **JustEjari** and **JustConvert**. Favor configurable content and variants over one-off, product-specific page implementations.
 
-`docs/design-system/design.md` is the single source of truth for visual and interaction design. All components and pages must follow its specifications, including tokens, typography, layout, responsive behavior, components, and motion.
+Read `../just-design-system/foundations.md` and `../just-design-system/surfaces/web.md` for design rules. `docs/design-system/design.md` is a pointer. Keep product copy, campaign layouts and single-product features in the consuming site. Extract a shared pattern when both sites need it or an explicit family requirement exists.
 
 - Use `docs/inspiration/` to study patterns and outcomes, not as a design specification to copy verbatim.
 - Before introducing a pattern that conflicts with, extends, or is absent from the design system, explain the proposed exception and obtain agreement.
-- Once agreed, update `docs/design-system/design.md` in the same change so the decision becomes part of the system before relying on it elsewhere.
-- If `docs/design-system/design.md` is unavailable or unclear, do not invent a replacement system. Flag the gap and request direction before making a design decision that depends on it.
+- Record approved extensions in the owning design repository under its instructions and changelog. Keep local implementation details in the section dossier.
+- If the canonical guidance is unavailable or unclear, do not invent a replacement system. Flag the gap and request direction before making a design decision that depends on it.
 
 When implementing web UI, check these non-negotiables from the system:
 
@@ -36,7 +36,7 @@ Follow this order for every section:
 
 1. Find the section in `docs/inspiration/sections.md` and follow its linked source folder.
 2. Read the original prompt and source material. Extract only the section-specific structure, behavior, and useful mechanics; never copy an inspiration wholesale.
-3. Translate the selected ideas through `docs/design-system/design.md`, recording any proposed system extension for agreement before implementation.
+3. Translate the selected ideas through the canonical foundations and web surface, recording any proposed system extension for agreement before implementation.
 4. Complete `plan.md` and `prompt.md` in the section folder.
 5. Implement the section code and styles in that same folder. Sections ship no imagery — every image a section renders is supplied by page configuration.
 6. Write `fixtures.js` and register the section, then review it in the gallery at each documented breakpoint.
@@ -98,14 +98,11 @@ There is no automated test suite at present. For code changes, run `npm run lint
 
 ## Releasing
 
-Consumers install this package from a **git tag**, so a commit on `main` reaches no live page until a version is cut and each consumer is moved onto it. That is deliberate — a consumer cannot break because someone edited a section — but it means a section fix is a release, not a push.
+Work directly on `develop`. Start with a clean tree and `git pull --ff-only`. After scoped checks, commit, run `git pull --rebase` and push `origin develop`. Only on an explicit production release, fast-forward with `git push origin develop:main`. Stop on divergence. Never force-push.
 
-Use the `publish-just-sections` skill. It owns the release type logic, the `CHANGELOG.md` format, and the per-consumer checklist in its `references/consumers.md`. Since `v1.0.0` the section contract is stable, so the release types are plain semver:
+A Git push leaves each site on its pinned tag. Use `publish-just-sections` for read-only diagnosis, a requested release or adoption of an existing tag. Follow its versioning and verification references. Never move a tag.
 
-- **No release** — changes confined to `src/dev/`, `docs/`, or the dossier Markdown. Not in the published surface, so a version would ship nothing.
-- **Patch** (`1.0.Z`) — a fix inside a section with **no prop change of any kind**. If a consumer's page config needs editing, it is not a patch.
-- **Minor** (`1.Y.0`) — a new section, a new **optional** prop, a new variant member, or a token value change. Must not require a page-config edit; if it does, it is a major.
-- **Major** (`X.0.0`) — a required-prop change, a prop rename or removal, a token rename, or a section removal. `requireProps` makes a section with a missing required prop render nothing and log in development, which in a consumer's production build is a silently absent section — no error, no fallback. That is why a required-prop change can never be a patch or a minor.
+Compare each consumer’s lockfile commit with the proposed target and inspect actual renderers. JustConvert overrides its hero. JustEjari uses the move-in calculator. Changes to shared tokens or the page composer may affect both. Update only affected, authorized consumers and follow their own release gates. A harness or dossier edit alone needs no tag.
 
 ## Implementation conventions
 
