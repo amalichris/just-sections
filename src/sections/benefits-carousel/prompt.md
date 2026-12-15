@@ -1,7 +1,7 @@
 # Benefits carousel implementation prompt
 
 - **Section ID:** `benefits-carousel`
-- **Revision:** `0.10`
+- **Revision:** `0.11`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -83,3 +83,5 @@ Revision 0.10: hover-capable fine pointers (mouse or pen, `(hover: hover) and (p
 select a pill after a 90ms dwell, cancelled on leave, without moving focus. Card change is a
 400ms cross-dissolve (incoming above, outgoing holds); unframed keeps a crossfade. Pills
 transition colour over 300ms. Reduced motion: no transitions. See plan.md, revision 0.10.
+
+Revision 0.11 checks the trimmed length of a supplied pill label without modifying displayed copy. Keep the title fallback for omitted labels and verify both label fixtures at all five widths.

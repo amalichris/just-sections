@@ -85,7 +85,7 @@ function hasValidItems(items, presentation) {
       !isNonEmptyString(item.title) ||
       !isNonEmptyString(item.description) ||
       !isOptionalString(item.descriptionOnMobile) ||
-      (item.label !== undefined && !isNonEmptyString(item.label)) ||
+      (item.label !== undefined && (typeof item.label !== 'string' || !item.label.trim())) ||
       !hasValidMediaField(item, presentation)
     ) {
       return false

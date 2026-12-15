@@ -1,7 +1,7 @@
 # Benefits carousel plan
 
 - **Section ID:** `benefits-carousel`
-- **Revision:** `0.10`
+- **Revision:** `0.11`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page feature section; `mediaBackdrop` variant per item. First expected consumer is JustConvert's main landing page
 
@@ -60,7 +60,7 @@ content is rejected rather than silently discarded. Default `card` behavior is u
 | `items[].mediaBackdropImage` | optional | `Media`, filled with `cover`; makes `media` optional. Exactly one of the two backdrop fields in card; forbidden in unframed |
 | `items[].media` | optional / required by variant | Contained `Media`; required in unframed, with neither backdrop field |
 | `items[].mediaVerticalAlignment` | variant | `bottom` (card default) \| `top` (unframed default); in card, top seats `media` on the panel's top edge with the 44px space below it, at every width. Any other value renders nothing |
-| `items[].label` | optional | Shorter tab-pill text; omitted, the pill shows `title`. The card heading always shows `title` |
+| `items[].label` | optional | Nonblank tab text. When omitted, the pill shows `title`. The card heading always shows `title` |
 | `items[].descriptionOnMobile` | optional | Replaces `description` in the accordion or rail below 768px |
 | `eyebrow`, `subtitle` | optional | Intro copy |
 | `titleOnMobile`, `subtitleOnMobile` | optional | Replace `title` and `subtitle` below 768px. `subtitleOnMobile` alone shows a subtitle on mobile only |
@@ -205,3 +205,5 @@ fade" for this section; the design-system record still needs the matching line.
 Acceptance: hover selects after the dwell in Chromium at 1440; focus stays on the page; the
 incoming card reaches full opacity in about 400ms while the outgoing stays opaque; unframed and
 reduced motion as above; build, lint and pack audit.
+
+Revision 0.11 enforces the nonblank label requirement. The blank-pill-label fixture must render nothing at every gallery width. The pill-labels fixture retains its short labels.
