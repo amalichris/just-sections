@@ -29,8 +29,8 @@
 
 .statement-reveal[data-fit] h2,
 .statement-reveal[data-fit] h2 * {
-  /* The reduced-motion reset sets a tiny duration on every element. Even that
-     can defer a font-size change until after the next synchronous measurement. */
+  /* Even a short host transition can defer a font-size change until after
+     the next synchronous measurement. */
   transition-property: none;
 }
 
