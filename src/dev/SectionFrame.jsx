@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
+import observeEntrances from '../sections/observeEntrances'
 import sectionRegistry from '../sections/registry'
 import { getFixture, getSection } from './galleryData'
 
@@ -31,6 +32,27 @@ export default function SectionFrame() {
     ? section?.examples.find(f => f.id === fixtureId)
     : getFixture(sectionId, fixtureId)
   const [draft, setDraft] = useState(null)
+
+  useEffect(() => {
+    if (example && !params.has('reduce')) {
+      return observeEntrances(document.getElementById('root'), true)
+    }
+  }, [example, params, fixture])
+
+  // These reveals depend on crossing the reading line from below.
+  useEffect(() => {
+    if (!example || !params.has('replay') || !['statement-reveal', 'value-summary'].includes(sectionId)) return
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+    const root = document.getElementById('root')
+    root.style.paddingTop = '60vh'
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: root.scrollHeight - window.innerHeight, behavior: 'smooth' })
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      root.style.removeProperty('padding-top')
+    }
+  }, [example, params, sectionId])
 
   useEffect(() => {
     if (!example || window.parent === window) return

@@ -7,14 +7,14 @@ import {
 import Editor from './Fields'
 import { sections, VIEWPORTS } from './galleryData'
 
-function Preview({ section, example, width, fit, reduce, qa, draft }) {
+function Preview({ section, example, width, fit, reduce, qa, replay, draft }) {
   const box = useRef(null)
   const frame = useRef(null)
   const [available, setAvailable] = useState({ width, height: Infinity })
   const [measured, setMeasured] = useState(null)
   const height = width < 768 ? 844 : 760
   const scale = fit ? Math.min(1, available.width / width, available.height / height) : 1
-  const source = `/gallery/frame/${section.id}/${example.id}?${qa ? '' : 'example&'}${reduce ? 'reduce' : ''}`
+  const source = `/gallery/frame/${section.id}/${example.id}?${qa ? '' : 'example&'}${reduce ? 'reduce' : replay ? 'replay' : ''}`
 
   useEffect(() => {
     const element = box.current
@@ -164,7 +164,7 @@ export default function Workshop({ section }) {
 
   const position = sections.indexOf(section)
   const sibling = offset => sections[(position + offset + sections.length) % sections.length]
-  const stage = { section, width, fit, reduce, qa }
+  const stage = { section, width, fit, reduce, qa, replay }
 
   return (
     <main className={`library workshop${expanded ? ' expanded' : ''}`}>

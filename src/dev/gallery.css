@@ -221,3 +221,12 @@
 .library .swatches button { padding: 2px; border: 2px solid transparent; }
 .library .swatches [aria-pressed=true] { border-color: var(--accent); }
 .swatches img { width: 46px; height: 56px; border-radius: 6px; }
+
+/* Let isolated previews reach their scroll thresholds without adding demo content. */
+#root:has(> .header-default:not(.header-default--static)) {
+  min-height: 150vh;
+}
+
+#root:has(> .hero-default[data-parallax], > .value-summary[data-motion]) {
+  padding-bottom: 45vh;
+}

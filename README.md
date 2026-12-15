@@ -82,6 +82,9 @@ fixtures, including edge cases and inputs expected to render nothing.
 Open a section to select an example, edit content, toggle optional fields or replace
 images. Compare shows the current draft beside an unchanged example. Press `F` for
 a full-window preview, `Escape` to exit and `R` to replay when the page has focus.
+Replay simulates a below-fold entrance for ordinary sections and scrolls through
+the statement and key figures. Scroll inside the frame to test the fixed header,
+device parallax and pinned sections. Editing content does not replay entrances.
 Reduced motion simulates the preference inside the preview only. The system preference
 still applies when the checkbox is off.
 
