@@ -26,6 +26,7 @@ export default function StatementReveal({ id = 'statement', phrases }) {
     const heading = stage.querySelector('h2')
     let frame
     let fittedFor
+    let needsFit = true
 
     // Small-viewport height: stable while a mobile browser bar shows or hides,
     // so scrolling never re-fits the text.
@@ -65,7 +66,10 @@ export default function StatementReveal({ id = 'statement', phrases }) {
 
     function update() {
       frame = undefined
-      fit()
+      if (needsFit) {
+        needsFit = false
+        fit()
+      }
       const active = motion.matches
       root.toggleAttribute('data-reveal', active)
       if (!active) return
@@ -86,10 +90,15 @@ export default function StatementReveal({ id = 'statement', phrases }) {
       if (frame === undefined) frame = window.requestAnimationFrame(update)
     }
 
-    const observer = new ResizeObserver(schedule)
+    function scheduleFit() {
+      needsFit = true
+      schedule()
+    }
+
+    const observer = new ResizeObserver(scheduleFit)
     observer.observe(stage)
     motion.addEventListener('change', schedule)
-    window.addEventListener('resize', schedule)
+    window.addEventListener('resize', scheduleFit)
     window.addEventListener('scroll', schedule, { passive: true })
     update()
 
@@ -97,7 +106,7 @@ export default function StatementReveal({ id = 'statement', phrases }) {
       if (frame !== undefined) window.cancelAnimationFrame(frame)
       observer.disconnect()
       motion.removeEventListener('change', schedule)
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('resize', scheduleFit)
       window.removeEventListener('scroll', schedule)
       root.removeAttribute('data-reveal')
       root.removeAttribute('data-fit')

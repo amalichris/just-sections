@@ -6,6 +6,7 @@
 .statement-reveal__stage {
   box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   min-block-size: 100svh;
   padding: 104px clamp(20px, 4.444vw, 64px) 56px;
@@ -24,6 +25,13 @@
    measurement instead of being broken. The CSS size above is the fallback. */
 .statement-reveal[data-fit] h2 {
   overflow-wrap: normal;
+}
+
+.statement-reveal[data-fit] h2,
+.statement-reveal[data-fit] h2 * {
+  /* The reduced-motion reset sets a tiny duration on every element. Even that
+     can defer a font-size change until after the next synchronous measurement. */
+  transition-property: none;
 }
 
 .statement-reveal__phrase {

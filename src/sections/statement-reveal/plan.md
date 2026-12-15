@@ -1,7 +1,7 @@
 # Statement reveal plan
 
 - **Section ID:** `statement-reveal`
-- **Revision:** `0.5`
+- **Revision:** `0.6`
 - **Status:** Implemented
 - **Products / variants:** Product-agnostic landing section
 
@@ -24,11 +24,8 @@ rendered within a single heading, with a space between phrases. `id` defaults to
 
 ## Behavior
 
-A full-screen panel rises over the preceding section, whichever section it is (revision 0.2; 0.1 pinned only `benefits-list` panels). Keep native scroll. Scrub the
-phrase colors from the moment the panel arrives until it releases, and reverse when scrolling
-back. Reduced-motion and oversized text use a static readable section. The animation enhances
-existing DOM text and adds no controls. Main sections after the statement scroll above the
-preceding pinned benefits.
+Use normal page flow and native scrolling. The statement changes word colors in place
+without pinning the preceding section. Reduced motion keeps the full text readable.
 
 ## Acceptance
 
@@ -39,3 +36,9 @@ and 1280px.
 **Revision 0.4:** the statement is sized to the screen. Script picks the largest font size at which the heading fills about 90% of the small-viewport height (`100svh` less the stage padding) with no word wider than the line, refitting only when width or `svh` changes. On phones the longest word usually sets the size; on wide screens the height does. The CSS clamp remains the no-script fallback.
 
 **Revision 0.5:** no cover and no pinning. The statement sits in normal page flow, and the preceding section is untouched. The reveal is word by word: from the moment the section's top reaches 60% of the viewport height, so the muted statement is seen first, until it fills the screen (its top at the viewport top), words switch from stone gray straight to their phrase colour in order, with no in-between colours, and reverse on scroll back. Reduced motion stays static. The 0.4 screen fit is kept. The heading is then set at 80% of that fitted size, for an editorial margin around the statement.
+
+Revision 0.6 constrains the stage column to the available width during font fitting.
+A long word must never expand the grid while the binary search measures candidate sizes.
+Disable heading transitions so the reduced-motion reset cannot delay synchronous font measurements.
+Measure the viewport on initial layout and resize only. Check horizontal overflow at
+375, 430, 768, 1024 and 1440px in both directions, including reduced motion.
