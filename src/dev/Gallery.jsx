@@ -1,26 +1,53 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useState, useRef, useEffect } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { VIEWPORTS, getFixture, getSection, sections } from './galleryData'
 import './gallery.css'
 
-/**
- * Index of every registered section.
- *
- * Reads `registry.js`, so a section that is implemented but not registered is
- * absent here too — which is the correct signal, since an unregistered section
- * cannot appear in a page config either.
- */
+function Thumbnail({ section }) {
+  const box = useRef(null)
+  const fixture = getFixture(section.id, 'default')
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      entry.target.style.setProperty('--preview-scale', entry.contentRect.width / 1024)
+    })
+    observer.observe(box.current)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <span ref={box} className="gallery__thumbnail" inert>
+      {fixture && (
+        <iframe title={section.id} loading="lazy" tabIndex={-1}
+          src={`/gallery/frame/${section.id}/${fixture.id}`} />
+      )}
+    </span>
+  )
+}
+
 export function GalleryIndex() {
-  const missingFixtures = sections.filter((section) => section.fixtures.length === 0)
+  const [params, setParams] = useSearchParams()
+  const query = params.get('q') ?? ''
+  const visible = sections.filter(({ id, fixtures }) =>
+    [id.replaceAll('-', ' '), id, ...fixtures.map(item => item.label)]
+      .some(text => text.toLowerCase().includes(query.trim().toLowerCase())),
+  )
+  const missingFixtures = sections.filter(section => !section.fixtures.length)
 
   return (
     <div className="gallery">
       <header className="gallery__masthead">
-        <h1 className="gallery__title">Section gallery</h1>
-        <p className="gallery__lede">
-          Every section in <code>registry.js</code>, rendered against its dossier fixtures at real
-          viewport widths. Development only — this harness is excluded from the published package.
-        </p>
+        <nav className="gallery__demos" aria-label="Full page previews">
+          <strong>Just Sections</strong>
+          <Link to="/">JustEjari ↗</Link>
+          <Link to="/demo/justconvert">JustConvert ↗</Link>
+        </nav>
+        <h1 className="gallery__title">Section library</h1>
+        <div className="gallery__filter">
+          <input type="search" aria-label="Filter sections and fixtures"
+            placeholder="Search sections and fixtures" value={query}
+            onChange={event => setParams(event.target.value ? { q: event.target.value } : {}, { replace: true })} />
+          <span role="status">{visible.length} of {sections.length} sections</span>
+        </div>
       </header>
 
       {missingFixtures.length > 0 && (
@@ -32,16 +59,15 @@ export function GalleryIndex() {
       )}
 
       <ul className="gallery__list">
-        {sections.map((section) => (
-          <li key={section.id} className="gallery__item">
-            <Link className="gallery__item-link" to={`/gallery/${section.id}`}>
-              {section.id}
+        {visible.map(section => (
+          <li key={section.id}>
+            <Link className="gallery__item" to={`/gallery/${section.id}${query ? '?' + params : ''}`}>
+              <Thumbnail section={section} />
+              <span className="gallery__caption">
+                {section.id}
+                <span className="gallery__item-meta">{section.fixtures.length} fixtures</span>
+              </span>
             </Link>
-            <span className="gallery__item-meta">
-              {section.fixtures.length === 0
-                ? 'no fixtures'
-                : `${section.fixtures.length} ${section.fixtures.length === 1 ? 'fixture' : 'fixtures'}`}
-            </span>
           </li>
         ))}
       </ul>
@@ -55,8 +81,16 @@ export function GalleryIndex() {
 export function GallerySection() {
   const { sectionId } = useParams()
   const section = getSection(sectionId)
-  const [fixtureId, setFixtureId] = useState(null)
-  const [width, setWidth] = useState(1024)
+  const [params, setParams] = useSearchParams()
+  const fixtureId = params.get('fixture')
+  const width = VIEWPORTS.find(view => view.width === Number(params.get('width')))?.width ?? 1024
+  function select(key, value) {
+    setMeasured(null)
+    setParams(previous => {
+      previous.set(key, value)
+      return previous
+    }, { replace: true })
+  }
   const [measured, setMeasured] = useState(null)
 
   // Read the iframe's real viewport width rather than trusting the width we
@@ -87,7 +121,7 @@ export function GallerySection() {
   return (
     <div className="gallery">
       <header className="gallery__masthead">
-        <Link className="gallery__back" to="/gallery">
+        <Link className="gallery__back" to={{ pathname: '/gallery', search: params.has('q') ? '?' + new URLSearchParams({ q: params.get('q') }) : '' }}>
           ← All sections
         </Link>
         <h1 className="gallery__title">{section.id}</h1>
@@ -108,7 +142,7 @@ export function GallerySection() {
                   type="button"
                   className="gallery__chip"
                   aria-pressed={entry.id === activeFixtureId}
-                  onClick={() => setFixtureId(entry.id)}
+                  onClick={() => activeFixtureId !== entry.id && select('fixture', entry.id)}
                 >
                   {entry.label}
                 </button>
@@ -122,7 +156,7 @@ export function GallerySection() {
                   type="button"
                   className="gallery__chip"
                   aria-pressed={viewport.width === width}
-                  onClick={() => setWidth(viewport.width)}
+                  onClick={() => width !== viewport.width && select('width', viewport.width)}
                   title={viewport.note}
                 >
                   {viewport.label}
@@ -145,6 +179,11 @@ export function GallerySection() {
             </p>
           )}
 
+          <details className="gallery__config">
+            <summary>View configuration</summary>
+            <pre>{JSON.stringify({ type: sectionId, props: fixture.props }, (_, value) =>
+              typeof value === 'string' && value.startsWith('data:') ? '[fixture image]' : value, 2)}</pre>
+          </details>
           <div className="gallery__stage">
             <iframe
               key={`${sectionId}-${activeFixtureId}-${width}`}

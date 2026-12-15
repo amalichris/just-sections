@@ -79,6 +79,11 @@ npm run dev
 | `/` | JustEjari's full demo page, rendered the way a consumer renders one |
 | `/demo/justconvert` | JustConvert's full demo page, same purpose |
 
+Search the library by section or fixture name. Cards show scaled 1024px previews.
+Open a card to inspect the full-size frame and its example configuration. Inline imagery
+is abbreviated for readability. Copy the URL to share a selection, for example
+`/gallery/hero-split?fixture=minimal&width=375`.
+
 The gallery checks sections in isolation; the demo pages check what `ProductPage` does around
 them — landmark slots, section order, and the spacing declared on adjacent-sibling pairs.
 
