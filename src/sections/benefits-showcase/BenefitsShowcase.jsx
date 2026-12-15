@@ -138,12 +138,7 @@ function useRailScroll(enabled) {
   // Layout effect so the first measurement lands before paint: measuring in a
   // passive effect shows one frame of an unpinned rail at the wrong height.
   useLayoutEffect(() => {
-    if (!enabled) {
-      setOverflow(0)
-      setProgress(0)
-      return undefined
-    }
-
+    if (enabled && viewportRef.current) viewportRef.current.scrollLeft = 0
     measure()
 
     const rail = railRef.current
@@ -233,6 +228,7 @@ export default function BenefitsShowcase({
   const canPin = itemsAreValid && isDesktop && !prefersReducedMotion
   const { trackRef, viewportRef, railRef, overflow, progress } = useRailScroll(canPin)
   const isPinned = canPin && overflow > 0
+  const scrollable = !isPinned && overflow > 0
 
   const instanceId = useId().replaceAll(':', '')
   const titleId = `${id}-${instanceId}-title`
@@ -276,9 +272,9 @@ export default function BenefitsShowcase({
               className={`benefits-showcase__viewport${
                 isPinned ? ' benefits-showcase__viewport--pinned' : ''
               }`}
-              role={isPinned ? undefined : 'group'}
-              aria-label={isPinned ? undefined : title}
-              tabIndex={isPinned ? undefined : 0}
+              role={scrollable ? 'group' : undefined}
+              aria-label={scrollable ? title : undefined}
+              tabIndex={scrollable ? 0 : undefined}
             >
               <ul
                 ref={railRef}

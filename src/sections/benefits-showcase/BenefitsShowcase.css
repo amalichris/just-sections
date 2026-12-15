@@ -289,16 +289,14 @@
     margin-inline: 0;
   }
 
-  /* Not pinned: centre the card row instead of packing it against the inset.
-     The leading inset and the trailing spacer both exist to seat a scrolling
-     rail against the container edge; a centred static row wants neither. */
-  .benefits-showcase__pinned:not(.benefits-showcase__pinned--active) .benefits-showcase__rail {
-    justify-content: center;
-    padding-inline-start: 0;
+  /* Share spare space only. Centring an overflowing flex row strands its
+     first cards before the native scroll origin under reduced motion. */
+  .benefits-showcase__card:first-child {
+    margin-inline-start: auto;
   }
 
-  .benefits-showcase__pinned:not(.benefits-showcase__pinned--active) .benefits-showcase__rail::after {
-    display: none;
+  .benefits-showcase__card:last-child {
+    margin-inline-end: auto;
   }
 
   /* The scroll track is only as tall as the rail needs: 100dvh for the pinned

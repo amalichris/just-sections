@@ -1,7 +1,7 @@
 # Benefits showcase plan
 
 - **Section ID:** `benefits-showcase`
-- **Revision:** `0.7`
+- **Revision:** `0.8`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page breadth section; `mediaBackdrop` variant per card. First expected consumer is JustConvert
 
@@ -223,7 +223,7 @@ No loading, empty, or error state: `items` is static config, and invalid configu
 - [ ] A photographic field with a headline renders the headline scrim; a colour field, and any card with no `mediaHeadline`, does not.
 - [ ] A card with no `mediaHeadline` renders no headline `p` and no scrim; a card with one renders both text and (over an image) the scrim.
 - [ ] The rail keeps an equal leading and trailing gutter while it scrolls, including on iOS Safari where flex end padding is dropped.
-- [ ] At 1024px and above a rail that does not pin is centred, and the intro is centred with it; a rail that pins keeps the shared left edge.
+- [ ] At 1024px and above a rail that fits is centred, and the intro is centred with it; a rail that pins keeps the shared left edge.
 - [x] Media frame is 3:4 at every viewport, with no per-breakpoint sources.
 - [x] A capture keeps 24px of colour field down each side, is centred, sits flush on the frame's bottom edge, is rounded on its top corners only, and is clipped rather than letterboxed; a backdrop image covers the frame.
 - [x] The media headline sits 24px from the frame's top and sides, with a 32px gap to the capture below 1024px and 24px above it.
@@ -260,3 +260,10 @@ No loading, empty, or error state: `items` is static config, and invalid configu
 **Known constraint, and how the pin defends against it.** The pinned composition must clear a caption whose height *grows as the card narrows*, because a narrower card wraps the description onto another line. Narrowing the card is therefore not a way to make the composition fit — measured, it made it 4px taller. The pin buys its headroom from chrome instead: `padding-block: clamp(24px, 4vh, 72px)`, tighter than the sibling pinned pattern's. At 1280×800 the eight-card fixture measures 634px against a 736px budget with a two-line description, and 685px with a three-line one. Below roughly 700px of viewport height the composition will still compress; `Marketing Process Story` carries the same constraint and it is accepted rather than engineered around.
 
 **Relationship to `benefits-default`.** The two sections are siblings, not successors. `benefits-default` keeps its 16:10 frame, its anchor, and its exactly-three contract. Its own mobile media problem — a 16:10 frame plus `object-fit: contain` and `padding: 12%`, leaving ~114px of usable subject height at 375px — is real but out of scope here and should be fixed in that section's dossier.
+
+### Rail accessibility (revision 0.8)
+
+Measure overflow in every mode. Centre only rows that fit. Preserve both gutters
+and allow native scrolling from first to last card when reduced motion disables
+pinning. Only overflowing native rails get a named keyboard stop. Reset horizontal
+scroll when switching into pinned mode. Check both ends at 1024px and 1440px.

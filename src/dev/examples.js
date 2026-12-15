@@ -75,9 +75,17 @@ const featured = {
   'benefits-showcase': {
     ...featureProps,
     title: 'From takeoff to touchdown.',
-    items: features.map((item, index) => ({
-      ...item, mediaHeadline: ['Paying abroad', 'Calling home', 'Packing light'][index],
-    })),
+    items: [
+      ...features.map((item, index) => ({
+        ...item, mediaHeadline: ['Paying abroad', 'Calling home', 'Packing light'][index],
+      })),
+      { id: 'compare', title: 'Compare rates', description: 'Check the same price across currencies.',
+        mediaHeadline: 'Shopping abroad', mediaBackdrop: 'sunflower', media: { src: iphoneCurrency, alt: 'Currency comparison' } },
+      { id: 'meeting', title: 'Meeting planner', description: 'Find an hour that works in both cities.',
+        mediaHeadline: 'Planning a call', mediaBackdrop: 'charcoal', media: { src: duoTimeResults, alt: 'Local meeting times' } },
+      { id: 'tools', title: 'Converter picker', description: 'Choose a tool for your next calculation.',
+        mediaHeadline: 'Switching tools', mediaBackdrop: 'sky', media: { src: iphoneConverters, alt: 'Converter list' } },
+    ],
   },
   'how-it-works-default': {
     title: 'Plan a call across time zones.',
@@ -176,8 +184,8 @@ export function examplesFor(type, fixtures) {
   if (type === 'benefits-showcase') {
     examples.push({ id: 'photographic-fields', label: 'Illustrated panels', props: {
       ...props,
-      items: props.items.map(({ mediaHeadline }, i) => ({
-        ...featured['benefits-carousel'].items[i], mediaHeadline,
+      items: featured['benefits-carousel'].items.map((item, i) => ({
+        ...item, mediaHeadline: props.items[i].mediaHeadline,
       })),
     } })
   }

@@ -1,7 +1,7 @@
 # Benefits showcase implementation prompt
 
 - **Section ID:** `benefits-showcase`
-- **Revision:** `0.7`
+- **Revision:** `0.8`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -98,3 +98,10 @@ Cover: a dressed `default`; a `minimal` with required props only that also prove
 5. Register in `src/sections/registry.js`.
 6. Record the **Marketing Benefits Showcase Rail** extension in `just-design-system/surfaces/web.md` §9 and add the catalog entry to `docs/inspiration/sections.md`.
 7. Check the plan's acceptance list. If a decision changed, update both documents and increment the shared Revision.
+
+### Rail accessibility (revision 0.8)
+
+Measure overflow in every mode. Centre only rows that fit. Preserve both gutters
+and allow native scrolling from first to last card when reduced motion disables
+pinning. Only overflowing native rails get a named keyboard stop. Reset horizontal
+scroll when switching into pinned mode. Check both ends at 1024px and 1440px.
