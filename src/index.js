@@ -48,3 +48,4 @@ export { default as PricingBannerDefault } from './sections/pricing-banner-defau
  *
  *   import LegalDocumentDefault from 'just-sections/src/sections/legal-document-default/LegalDocumentDefault'
  */
+export { default as HeroSplit } from './sections/hero-split/HeroSplit'

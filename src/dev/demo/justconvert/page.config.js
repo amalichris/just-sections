@@ -2,8 +2,13 @@
 // against real content. The live version lives in
 // `justconvert/web/src/pages/justconvert/page.config.js` and is the source of
 // truth — this copy will drift, which is fine; see `DemoPage.jsx`.
-import heroImage from './assets/hero-image.webp'
-import heroBackground from './assets/hero-bg-airplane-window-warm.webp'
+import painting from './assets/hero-split/painting-sea.webp'
+import iphoneCurrency from './assets/hero-split/iphone-currency.webp'
+import iphoneConverters from './assets/hero-split/iphone-converters.webp'
+import duoCurrency from './assets/hero-split/duo-currency.webp'
+import duoWorldClock from './assets/hero-split/duo-world-clock.webp'
+import duoSetTime from './assets/hero-split/duo-set-time.webp'
+import duoTimeResults from './assets/hero-split/duo-time-results.webp'
 import appStoreBadge from './assets/appstore-badge.svg'
 
 // Process-story media, supplied by the dev-only JustConvert snapshot.
@@ -34,18 +39,27 @@ export default {
       },
     },
     {
-      type: 'hero-default',
+      type: 'hero-split',
       id: 'top',
       props: {
-        title: 'Currency, time zones, and units. One app.',
-        subtitle: 'Your currencies, your places, your units - set up once and ready when you need them.',
-        background: { src: heroBackground, alt: '', width: 1672, height: 941 },
-        media: {
-          src: heroImage,
-          alt: 'JustConvert showing the currency converter and world time screens',
-          width: 1280,
-          height: 1401,
-        },
+        wordmark: PRODUCT_NAME,
+        painting: { src: painting, alt: '', width: 1122, height: 1402 },
+        description: 'JustConvert on iPhone and iPhone Duo showing currency conversion, world clocks and units.',
+        lines: [
+          { id: 'currency', label: 'Currency.', screens: [
+            { id: 'money', media: { src: iphoneCurrency, alt: '' } },
+            { id: 'money-wide', shape: 'wide', media: { src: duoCurrency, alt: '' } },
+          ] },
+          { id: 'time', label: 'Time zones.', screens: [
+            { id: 'clock', shape: 'wide', media: { src: duoWorldClock, alt: '' }, tap: [71.5, 59.4] },
+            { id: 'set', shape: 'wide', media: { src: duoSetTime, alt: '' }, tap: [71, 88] },
+            { id: 'results', shape: 'wide', media: { src: duoTimeResults, alt: '' } },
+          ] },
+          { id: 'units', label: 'Units.', screens: [
+            { id: 'converters', media: { src: iphoneConverters, alt: '' } },
+          ] },
+        ],
+        accent: 'One app.',
       },
     },
     {

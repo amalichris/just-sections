@@ -7,3 +7,8 @@
   position: relative;
   z-index: 2;
 }
+
+/* The split hero supplies its own wordmark until the header takes over. */
+.product-page:has(> main > .split-hero:first-child) > .header-default:not(.header-default--static, .header-default--scrolled) {
+  visibility: hidden;
+}

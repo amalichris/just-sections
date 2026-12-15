@@ -1,0 +1,353 @@
+.split-hero {
+  --split-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: clamp(640px, 100svh, 1200px);
+  overflow: hidden;
+  background: var(--just-color-parchment);
+  color: var(--just-color-near-black);
+}
+
+.split-hero__paper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 32px clamp(24px, 2.5vw, 40px) clamp(48px, 8svh, 80px) clamp(24px, 5.5vw, 80px);
+}
+
+.split-hero__wordmark {
+  margin-bottom: auto;
+  font-family: var(--just-font-heading);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.split-hero__title {
+  margin: 0;
+  font-family: var(--just-font-heading);
+  /* Size for a short closing line. Longer copy wraps naturally. */
+  --split-title-em: 6.4;
+  font-size: min(calc((50vw - 120px) / var(--split-title-em)), 128px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.split-hero__line,
+.split-hero__accent {
+  transition: color 200ms ease-out;
+}
+
+.split-hero__title > .split-hero__line,
+.split-hero__row {
+  display: block;
+}
+
+.split-hero__row > * {
+  display: inline-block;
+}
+
+/* Headline words are buttons that show their screen; they keep the headline's look. */
+.split-hero__word {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.split-hero__word:not(.split-hero__line--dim) {
+  color: inherit;
+}
+
+.split-hero__word.split-hero__line--dim:hover {
+  color: var(--just-color-olive-gray);
+}
+
+.split-hero__word:focus-visible {
+  outline: 2px solid var(--just-color-focus-blue);
+  outline-offset: 4px;
+}
+
+.split-hero__line--dim {
+  color: var(--just-color-stone-gray);
+}
+
+.split-hero__accent {
+  color: var(--just-color-sienna);
+}
+
+.split-hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: clamp(20px, 3svh, 32px);
+}
+
+.split-hero__note {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--just-color-olive-gray);
+}
+
+.split-hero__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--just-color-near-black);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 200ms ease;
+}
+
+.split-hero__action:hover {
+  color: var(--just-color-sienna);
+}
+
+.split-hero__action svg {
+  transition: transform 200ms var(--split-ease);
+}
+
+.split-hero__action:hover svg {
+  transform: translateY(3px);
+}
+
+.split-hero__action:focus-visible {
+  outline: 2px solid var(--just-color-focus-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.split-hero__visual {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  container-type: size;
+  background: var(--just-color-ivory);
+}
+
+.split-hero__painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.split-hero__device {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--split-width);
+  left: calc((100cqw - var(--split-width)) / 2);
+  background: var(--just-color-near-black);
+  transition:
+    left 400ms var(--split-ease),
+    top 400ms var(--split-ease),
+    width 400ms var(--split-ease),
+    height 400ms var(--split-ease),
+    padding 400ms var(--split-ease),
+    border-radius 400ms var(--split-ease);
+}
+
+.split-hero__device--portrait {
+  --split-width: min(55cqw, 44cqh);
+  top: 16cqh;
+  height: calc(var(--split-width) * 2.145);
+  padding: calc(var(--split-width) * 0.012);
+  border-radius: 16% / 7.4%;
+}
+
+.split-hero__device--wide {
+  --split-width: min(89cqw, 78cqh);
+  top: 24cqh;
+  height: calc(var(--split-width) * 0.7175);
+  padding: calc(var(--split-width) * 0.007);
+  border-radius: 4% / 5.6%;
+}
+
+.split-hero__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--just-color-parchment);
+  transition: border-radius 400ms var(--split-ease);
+}
+
+.split-hero__device--portrait .split-hero__screen {
+  border-radius: 15% / 6.9%;
+}
+
+.split-hero__device--wide .split-hero__screen {
+  border-radius: 3.4% / 4.8%;
+}
+
+.split-hero__screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: 0;
+  /* The outgoing screen leaves before the frame changes shape... */
+  transition: opacity 200ms ease-out;
+}
+
+.split-hero__screen img.is-on {
+  opacity: 1;
+  /* ...and the next one arrives as the frame settles. */
+  transition: opacity 200ms ease-out 200ms;
+}
+
+.split-hero__fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 200px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(245 244 237 / 0%) 0%, rgb(245 244 237 / 70%) 60%, var(--just-color-parchment) 100%);
+}
+
+.split-hero__tap {
+  position: absolute;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.split-hero__tap::before,
+.split-hero__tap::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.split-hero__tap::before {
+  inset: 16px;
+  background: rgb(20 20 19 / 28%);
+  animation: split-hero-tap-dot 900ms ease-out 3300ms both;
+}
+
+.split-hero__tap::after {
+  inset: 0;
+  border: 2px solid rgb(20 20 19 / 35%);
+  animation: split-hero-tap-ring 900ms ease-out 3300ms both;
+}
+
+.split-hero__pause {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--just-color-ivory);
+  box-shadow: 0 0 0 1px var(--just-color-border-warm);
+  color: var(--just-color-charcoal-warm);
+  cursor: pointer;
+}
+
+.split-hero__pause:focus-visible {
+  outline: 2px solid var(--just-color-focus-blue);
+  outline-offset: 3px;
+}
+
+@keyframes split-hero-tap-dot {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes split-hero-tap-ring {
+  0% { opacity: 0; transform: scale(0.3); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* Phone and tablet: the painting and device on top, the headline below. */
+@media (max-width: 1023px) {
+  .split-hero {
+    display: block;
+    min-height: 0;
+  }
+
+  .split-hero__visual {
+    position: absolute;
+    inset: 0 0 auto;
+    height: max(360px, 62svh);
+  }
+
+  .split-hero__paper {
+    min-height: max(600px, 100svh);
+    padding: 24px 24px clamp(40px, 6svh, 56px);
+  }
+
+  .split-hero__wordmark {
+    font-size: 1.25rem;
+    padding-bottom: max(260px, 44svh);
+  }
+
+  .split-hero__title {
+    font-size: min(calc((100vw - 48px) / var(--split-title-em)), 80px);
+    letter-spacing: -0.04em;
+  }
+
+  .split-hero__fade {
+    height: 180px;
+  }
+
+  .split-hero__pause {
+    top: calc(max(360px, 62svh) - 72px);
+    right: 16px;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split-hero :is(button, a) {
+    transition: color 200ms ease-out, scale 100ms ease-out;
+  }
+
+  .split-hero :is(button, a):active {
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-hero * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .split-hero__action:hover svg {
+    transform: none;
+  }
+}

@@ -8,6 +8,7 @@ import FaqDefault from './faq-default/FaqDefault'
 import FooterDefault from './footer-default/FooterDefault'
 import HeaderDefault from './header-default/HeaderDefault'
 import HeroDefault from './hero-default/HeroDefault'
+import HeroSplit from './hero-split/HeroSplit'
 import HowItWorksDefault from './how-it-works-default/HowItWorksDefault'
 import HowItWorksList from './how-it-works-list/HowItWorksList'
 import MoveInCalculator from './move-in-calculator/MoveInCalculator'
@@ -42,6 +43,7 @@ const LegalDocumentDefault = lazy(() => import('./legal-document-default/LegalDo
 const sectionRegistry = {
   'header-default': HeaderDefault,
   'hero-default': HeroDefault,
+  'hero-split': HeroSplit,
   'benefits-default': BenefitsDefault,
   'benefits-list': BenefitsList,
   'value-summary': ValueSummary,
