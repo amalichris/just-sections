@@ -50,7 +50,7 @@ const features = [
   id, title, description, mediaBackdrop, media: { src, alt: title },
 }))
 
-const featureProps = { eyebrow: 'JustConvert', title: 'One app for the whole trip.', items: features }
+const featureProps = { title: 'One app for the whole trip.', items: features }
 const featured = {
   'hero-split': split,
   'hero-default': {
@@ -65,7 +65,7 @@ const featured = {
     })),
   },
   'benefits-default': {
-    eyebrow: 'JustEjari', title: 'From first draft to handover.',
+    title: 'From first draft to handover.',
     items: [
       ['details', 'Collect the details', 'Invite both parties to fill in their own information.', dubai],
       ['review', 'Check the terms', 'Review the rent and payment dates together.', terrace],
@@ -80,7 +80,7 @@ const featured = {
     })),
   },
   'how-it-works-default': {
-    eyebrow: 'How it works', title: 'Plan a call across time zones.',
+    title: 'Plan a call across time zones.',
     steps: [
       ['places', 'Choose your cities', 'Add the places where your team works.', duoWorldClock],
       ['pick', 'Pick a time', 'Choose the date and time in your city.', duoSetTime],
@@ -88,7 +88,7 @@ const featured = {
     ].map(([id, title, description, src]) => ({ id, title, description, media: { src, alt: title }, mediaBackdrop: 'sky' })),
   },
   'value-summary': {
-    eyebrow: 'JustConvert', title: 'A world of numbers.',
+    title: 'A world of numbers.',
     items: [
       { id: 'rates', value: '120', label: 'Currencies', description: 'Daily reference rates' },
       { id: 'places', value: '588', label: 'Cities', description: 'Local times around the world' },
@@ -110,87 +110,81 @@ const featured = {
 function exampleProps(type, fixture) {
   const { props } = fixture
   const result = { ...props }
+  delete result.eyebrow
   if (props.brand) result.brand = { ...props.brand, label: 'JustEjari' }
   if (props.productName) result.productName = 'JustEjari'
   if (props.banner) result.banner = { src: dubai, alt: '' }
   if (props.background) result.background = { src: dubai, alt: '' }
   if (props.cta?.badge) result.cta = { ...props.cta, badge: { src: badge, alt: 'Download on the App Store' } }
-  if (type === 'hero-default' && props.media) {
-    result.title = 'Your currencies, side by side.'
-    result.subtitle = 'Enter an amount once and see it in all your currencies.'
-    result.background = { src: painting, alt: '' }
-  }
-  if (type === 'hero-default' && fixture.id === 'no-media') {
-    result.subtitle = 'Collect the details and prepare your tenancy contract from your phone.'
-  }
   if (props.signature) result.signature = { name: props.signature.name, role: props.signature.role }
-  if (props.media) {
-    result.media = type === 'hero-default'
-      ? { src: iphoneCurrency, alt: 'Currency conversion' }
-      : { src: terrace, alt: 'Keys and a notebook on a sunlit terrace' }
-  }
+  if (props.media) result.media = { src: terrace, alt: 'Keys and a notebook on a sunlit terrace' }
+  if (type === 'not-found-default') result.title = 'This address is off the map.'
   return result
 }
 
+const names = {
+  'hero-split': 'Device sequence',
+  'hero-default': 'Painted cover',
+  'benefits-carousel': 'Illustrated tabs',
+  'benefits-default': 'Illustrated grid',
+  'benefits-showcase': 'Colour panels',
+  'benefits-list': 'Checklist',
+  'how-it-works-default': 'Guided screens',
+  'how-it-works-list': 'Steps beside artwork',
+  'story-default': 'Signed story with artwork',
+  'statement-reveal': 'Two-part reveal',
+  'value-summary': 'Three metrics',
+  'pricing-banner-default': 'Full-width offer',
+  'faq-default': 'Expandable answers',
+  'header-default': 'Sticky navigation',
+  'footer-default': 'Legal links',
+  'move-in-calculator': 'Rent and fees',
+  'legal-document-default': 'Terms of service',
+  'not-found-default': 'Illustrated 404',
+}
+
+// Only distinct compositions belong in the picker. Optional content lives in Fields.
 export function examplesFor(type, fixtures) {
-  const examples = fixtures
-    .filter(f => !f.expectsNothing && !/^(long-|max-items)/.test(f.id))
-    .map(f => {
-      const props = exampleProps(type, f)
-      if (f.id === 'default') {
-        if (featured[type]) return { id: f.id, label: 'Default', props: featured[type] }
-        if (type === 'not-found-default') props.title = 'This address is off the map.'
-      }
-      if (type === 'hero-split') {
-        props.painting = split.painting
-        props.lines = split.lines.slice(0, 2)
-        if (f.id === 'wide') props.lines = [split.lines[1]]
-        if (f.id === 'portrait') props.lines = [split.lines[2]]
-        Object.assign(props, { wordmark: split.wordmark, accent: split.accent, description: split.description })
-        return { id: f.id, label: f.id === 'wide' ? 'Wide screens' : f.id === 'portrait' ? 'Portrait screen' : 'Minimal', props }
-      }
-      if (type === 'benefits-carousel' && f.id === 'mobile-rail') props.items = features
-      if (type === 'benefits-carousel' && f.id === 'pill-labels') props.items = props.items.slice(0, 4)
-      if (type === 'hero-default' && f.id === 'responsive-media') {
-        return { id: f.id, label: 'Device and backdrop', props }
-      }
-      if (type === 'benefits-carousel' && f.id === 'photo-backdrops') {
-        props.title = 'Take it with you.'
-        props.items = features.map(({ id, title, description }, index) => ({
-          id, title, description, mediaBackdropImage: { src: [coast, dubai, terrace][index], alt: '' },
-        }))
-        return { id: f.id, label: f.label, props }
-      }
-      if (type === 'hero-default' && f.id === 'painted') {
-        props.title = 'All your cities. One clock.'
-        props.subtitle = 'Find a time that works in every time zone.'
-        props.background = { src: painting, alt: '' }
-      }
-      for (const key of ['items', 'steps']) {
-        if (!props[key]) continue
-        props[key] = props[key].map((item, index) => {
-          const next = { ...item }
-          if (item.media) {
-            next.media = item.mediaLayout === 'wide-screen'
-              ? { src: duoCurrency, alt: 'Wide currency view' }
-              : features[index % features.length].media
-            delete next.mediaSources
-          }
-          if (item.media && (type === 'benefits-default' || type === 'how-it-works-default')) {
-            next.media = { src: [dubai, terrace, coast, painting][index], alt: '' }
-          }
-          if (item.mediaBackdropImage) next.mediaBackdropImage = { src: [painting, terrace, dubai][index % 3], alt: '' }
-          if (item.mediaOnMobile) next.mediaOnMobile = { src: iphoneCurrency, alt: 'Currency conversion' }
-          return next
-        })
-      }
-      return { id: f.id, label: f.label, props }
-    })
-  if (type === 'hero-split') {
-    examples.push({ id: 'with-link', label: 'With supporting link', props: {
-      ...split, note: 'See prices and local times side by side.',
-      action: { label: 'Explore the app', href: '#features' },
+  const base = fixtures.find(f => f.id === 'default') ?? fixtures.find(f => !f.expectsNothing)
+  if (!base) return []
+  const props = featured[type] ?? exampleProps(type, base)
+  const examples = [{ id: 'default', label: `${names[type] ?? type} - default`, props }]
+
+  function include(id, label) {
+    const fixture = fixtures.find(f => f.id === id)
+    examples.push({ id, label, props: exampleProps(type, fixture) })
+  }
+
+  if (type === 'hero-default') {
+    examples.push({ id: 'badge-cta', label: 'Device and download', props: {
+      title: 'Your currencies, side by side.',
+      subtitle: 'Enter an amount once and see it in all your currencies.',
+      background: { src: painting, alt: '' },
+      media: { src: iphoneCurrency, alt: 'Currency conversion' },
+      cta: { label: 'Download on the App Store', href: '#download', badge: { src: badge, alt: 'Download on the App Store' } },
+    } })
+    include('editorial', 'Editorial banner')
+  }
+  if (type === 'benefits-carousel') {
+    examples.push({ id: 'mobile-rail', label: 'Colour cards with mobile rail', props: {
+      ...featureProps, layoutOnMobile: 'rail',
+    } }, { id: 'unframed', label: 'Unframed screens', props: {
+      ...featureProps, presentation: 'unframed',
+      items: features.map(({ id, title, description, media }) => ({ id, title, description, media })),
     } })
   }
-  return examples.sort((a, b) => Number(b.id === 'default') - Number(a.id === 'default'))
+  if (type === 'benefits-showcase') {
+    examples.push({ id: 'photographic-fields', label: 'Illustrated panels', props: {
+      ...props,
+      items: props.items.map(({ mediaHeadline }, i) => ({
+        ...featured['benefits-carousel'].items[i], mediaHeadline,
+      })),
+    } })
+  }
+  if (type === 'benefits-list') include('color-panels', 'Colour panels')
+  if (type === 'pricing-banner-default') {
+    include('card-frame', 'Download card')
+    include('pay-as-you-go', 'Pay-as-you-go breakdown')
+  }
+  return examples
 }

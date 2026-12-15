@@ -98,11 +98,21 @@ function Fields({ value, change, gallery }) {
   })
 }
 
-const optional = ['eyebrow', 'subtitle', 'note', 'cta', 'action', 'aside', 'disclaimer', 'signature', 'navigation', 'banner', 'background', 'privacyHref', 'termsHref']
+const optional = ['eyebrow', 'subtitle', 'note', 'cta', 'action', 'aside', 'disclaimer', 'signature', 'navigation', 'privacyHref', 'termsHref']
 
 export default function Editor({ section, props, change }) {
-  const required = section.examples.find(f => f.id === 'minimal')?.props ?? {}
-  const options = props.layout === 'editorial' ? [] : optional.filter(key => !(key in required) && section.examples.some(f => f.props[key]))
+  const required = section.fixtures.find(f => f.id === 'minimal')?.props ?? {}
+  const defaults = section.fixtures.find(f => f.id === 'default')?.props
+  const values = {
+    ...defaults,
+    ...section.examples[0].props,
+    ...(section.id === 'hero-split' && {
+      note: 'See prices and local times side by side.',
+      action: { label: 'Explore the app', href: '#features' },
+    }),
+    ...(section.id === 'hero-default' && { cta: { label: 'Get started', href: '#start' } }),
+  }
+  const options = props.layout === 'editorial' ? [] : optional.filter(key => !(key in required) && values[key])
   return (
     <>
       {options.length > 0 && (
@@ -111,7 +121,7 @@ export default function Editor({ section, props, change }) {
             <label key={key}>
               <input type="checkbox" checked={key in props} onChange={event => {
                 const next = { ...props }
-                if (event.target.checked) next[key] = section.examples.find(f => f.props[key]).props[key]
+                if (event.target.checked) next[key] = values[key]
                 else delete next[key]
                 change(next)
               }} />

@@ -75,7 +75,8 @@ npm run dev
 
 Open `/gallery` (also the destination of `/`). Search by section or example and
 filter by purpose. Press `/` to focus search. The portfolio uses example content and
-artwork in `src/dev/`. The QA view at `/gallery?qa=1` uses each dossier's original
+artwork in `src/dev/`. Each section has one named default. Only distinct layouts
+get extra examples. Optional eyebrows start unchecked in the content editor. The QA view at `/gallery?qa=1` uses each dossier's original
 fixtures, including edge cases and inputs expected to render nothing.
 
 Open a section to select an example, edit content, toggle optional fields or replace
@@ -87,7 +88,7 @@ still applies when the checkbox is off.
 Frames use real 375, 430, 768, 1024 and 1440px viewports. Fit scales the frame visually.
 Actual size scrolls horizontally when necessary. Check the measured width before
 evaluating a breakpoint. Share a preset with its URL, for example
-`/gallery/hero-split?fixture=with-link&width=375`. Draft edits stay in memory until
+`/gallery/hero-default?fixture=editorial&width=375`. Draft edits stay in memory until
 leaving the section. Copy config exports one JSON page entry with embedded images.
 For production, substitute the consuming site's optimized assets. The JSON panel keeps
 local paths for inspection. No gallery assets or product pages ship in the package.

@@ -119,11 +119,11 @@ function CopyConfig({ json, showCode }) {
 export default function Workshop({ section }) {
   const [params, setParams] = useSearchParams()
   const requested = params.get('fixture')
-  const qa = params.has('qa') || !!(requested && section.fixtures.some(f => f.id === requested) &&
-    !section.examples.some(f => f.id === requested))
+  const qa = params.has('qa')
   const choices = qa ? section.fixtures : section.examples
   const example = choices.find(f => f.id === requested) ?? choices.find(f => f.id === 'default') ?? choices[0]
-  const compare = choices.find(f => f.id === params.get('compare'))
+  const alternatives = choices.filter(f => f.id !== example.id)
+  const compare = alternatives.find(f => f.id === params.get('compare'))
   const [initialWidth] = useState(() => VIEWPORTS.filter(v => v.width <= Math.min(1024, window.innerWidth)).at(-1)?.width ?? 375)
   const width = VIEWPORTS.find(v => v.width === Number(params.get('width')))?.width ?? initialWidth
   const fit = params.get('size') !== 'actual'
@@ -143,6 +143,7 @@ export default function Workshop({ section }) {
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
     else next.delete(key)
+    if (key === 'fixture' && value === compare?.id) next.set('compare', example.id)
     if (key === 'qa') {
       next.delete('fixture')
       next.delete('compare')
@@ -198,7 +199,7 @@ export default function Workshop({ section }) {
             <button title="Replay (R)" aria-label="Replay" onClick={() => setReplay(n => n + 1)}><Play /></button>
             {choices.length > 1 && (
               <button aria-pressed={!!compare} title="Compare examples"
-                onClick={() => update('compare', compare ? null : choices.find(f => f.id !== example.id).id)}>
+                onClick={() => update('compare', compare ? null : alternatives[0].id)}>
                 <Columns2 /> Compare
               </button>
             )}
@@ -206,11 +207,11 @@ export default function Workshop({ section }) {
               onClick={() => setExpanded(!expanded)}>{expanded ? <Minimize /> : <Maximize />}</button>
           </div>
           <div className="bar settings">
-            <select aria-label={qa ? 'Fixture' : 'Example'} value={example.id} onChange={e => update('fixture', e.target.value)}>
+            {choices.length > 1 && <select aria-label={qa ? 'Fixture' : 'Example'} value={example.id} onChange={e => update('fixture', e.target.value)}>
               <Options choices={choices} />
-            </select>
+            </select>}
             {compare && <select aria-label="Compare with" value={compare.id} onChange={e => update('compare', e.target.value)}>
-              <Options choices={choices} />
+              <Options choices={alternatives} />
             </select>}
             <label><input type="checkbox" checked={reduce} onChange={() => update('reduce', reduce ? null : '1')} />Reduced motion</label>
           </div>

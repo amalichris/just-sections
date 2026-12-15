@@ -59,6 +59,9 @@ export function GalleryIndex() {
   )
   const visible = matches.filter(section => group === 'All sections' || section.category === group)
 
+  const total = visible.reduce((n, s) => n + samples(s).length, 0)
+  const sampleCount = n => `${n || 'No'} ${qa ? 'fixture' : 'example'}${n === 1 ? '' : 's'}`
+
   function update(key, value) {
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
@@ -120,7 +123,7 @@ export function GalleryIndex() {
           </div>
         </header>
         <div className="summary" role="status">
-          {visible.length} {visible.length === 1 ? 'section' : 'sections'} · {visible.reduce((n, s) => n + samples(s).length, 0)} {qa ? 'fixtures' : 'examples'}
+          {visible.length} {visible.length === 1 ? 'section' : 'sections'} · {sampleCount(total)}
           {query && <button onClick={() => update('q', '')}><X /> Clear search</button>}
         </div>
         {!visible.length && <p className="no-results">No matching sections. <Link to={qa ? '/gallery?qa=1' : '/gallery'}>Clear filters</Link></p>}
@@ -139,7 +142,7 @@ export function GalleryIndex() {
                   <div className="caption">
                     <div>
                       <h2>{section.title}</h2>
-                      <small>{qa ? section.id : section.category} · {count || 'No'} {qa ? 'fixtures' : 'examples'}</small>
+                      <small>{qa ? section.id : section.category} · {sampleCount(count)}</small>
                     </div>
                     <ArrowUpRight />
                   </div>
