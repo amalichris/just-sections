@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.29.0 — 2026-12-16
+
+### Sections
+- Use `hero-split` or the named `HeroSplit` export for an interactive headline, painted backdrop and pausable device sequence. Supply the artwork and screens from the page.
+- `ProductPage` fades in ordinary sections once below the fold and adds a small lift from 1024px. Reduced motion skips both effects.
+- `benefits-showcase` keeps the entire rail reachable with reduced motion. The statement reveal fits more reliably, and the carousel rejects whitespace-only tab labels. Omit a blank label to use the item title.
+
+### Tokens
+- The optional global reset fully disables transitions and animations for reduced motion. Token names and values are unchanged.
+
+### Internal
+- Updated fonts and development tools. The editable portfolio and QA gallery stay outside the package.
+
 ## v1.28.0 — 2026-12-02
 
 ### Sections
