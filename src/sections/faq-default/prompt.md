@@ -1,7 +1,7 @@
 # Default FAQ implementation prompt
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.1`
+- **Revision:** `1.2`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -31,3 +31,12 @@ Build the configurable FAQ section described in `plan.md`.
 4. Update this file and `plan.md` together, incrementing Revision if implementation changes a decision.
 
 Revision 1.1: desktop columns `minmax(0, 1fr) minmax(0, 2fr)`; drop the fixed 280–400px intro track and `space-between`.
+
+## Revision 1.2 — Scroll behavior
+
+Follow Studio's sticky side introduction with the Just accordion on the right.
+At 1024px and wider and 480px or taller, align the introduction to the start
+of its grid cell and hold it 112px below the viewport top until the last row
+passes. Skip the section entrance in this mode. Keep shorter windows in flow
+and retain the stacked layout below 1024px. Verify opening and closing items,
+keyboard focus, header clearance and release at the last divider.

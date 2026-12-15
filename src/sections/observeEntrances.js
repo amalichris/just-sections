@@ -12,6 +12,8 @@ export default function observeEntrances(root, preview = false) {
       if (!isIntersecting) continue
       observer.unobserve(target)
       if (!motion.matches || target.matches(':focus-within, :target')) continue
+      if (target.matches('.faq-default') &&
+          window.matchMedia('(min-width: 1024px) and (min-height: 480px)').matches) continue
       const fade = target.animate({ opacity: [0.35, 1] }, { duration: 200, easing: 'ease-out' })
       const animations = [fade]
       if (window.matchMedia('(min-width: 1024px)').matches) {

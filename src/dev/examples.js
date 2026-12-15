@@ -126,6 +126,15 @@ function exampleProps(type, fixture) {
   if (props.cta?.badge) result.cta = { ...props.cta, badge: { src: badge, alt: 'Download on the App Store' } }
   if (props.signature) result.signature = { name: props.signature.name, role: props.signature.role }
   if (props.media) result.media = { src: terrace, alt: 'Keys and a notebook on a sunlit terrace' }
+  if (type === 'faq-default') {
+    result.items = [
+      ...props.items,
+      { id: 'check', question: 'What should I review before signing?', answer: 'Check the names, property details, lease dates, rent and payment schedule.' },
+      { id: 'share', question: 'How do I share a draft?', answer: 'Download the PDF and send it to the other party for review.' },
+      { id: 'print', question: 'Can I print a copy?', answer: 'Open the PDF on your phone or computer and choose Print.' },
+      { id: 'copies', question: 'Where should I keep the signed copy?', answer: 'Save a copy with your tenancy records and give one to everyone who signed.' },
+    ]
+  }
   if (type === 'legal-document-default') {
     result.header = { title: 'Terms', description: 'The terms that apply when you use Acme and its services.' }
     result.banner = { src: dubai, alt: '' }
@@ -155,7 +164,7 @@ const names = {
   'statement-reveal': 'Two-part reveal',
   'value-summary': 'Three metrics',
   'pricing-banner-default': 'Full-width offer',
-  'faq-default': 'Expandable answers',
+  'faq-default': 'Sticky introduction',
   'header-default': 'Sticky navigation',
   'footer-default': 'Legal links',
   'move-in-calculator': 'Rent and fees',

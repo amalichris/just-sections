@@ -1,7 +1,7 @@
 # Default FAQ plan
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.1`
+- **Revision:** `1.2`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page FAQ; initial JustEjari preview fixture
 
@@ -74,3 +74,12 @@ Use a labelled `section` and `h2`, then an `h3` and native button for every ques
 The `fixtures.js` content is deliberately non-production, for visual review in the gallery. A consuming page supplies final FAQ copy.
 
 **Revision 1.1:** at 1024px and above the intro and accordion columns split one third to two thirds (`1fr` / `2fr`, a 4/8 twelve-column split) at every width; the accordion keeps its 624px cap, right-aligned in its column. Earlier fixed 400px / 624px tracks drifted towards 50/50 between 1024 and 1200px.
+
+## Revision 1.2 — Scroll behavior
+
+Follow Studio's sticky side introduction with the Just accordion on the right.
+At 1024px and wider and 480px or taller, align the introduction to the start
+of its grid cell and hold it 112px below the viewport top until the last row
+passes. Skip the section entrance in this mode. Keep shorter windows in flow
+and retain the stacked layout below 1024px. Verify opening and closing items,
+keyboard focus, header clearance and release at the last divider.

@@ -230,3 +230,13 @@
 #root:has(> .hero-default[data-parallax], > .value-summary[data-motion]) {
   padding-bottom: 45vh;
 }
+
+#root:has(> .not-found-default--banner) {
+  min-height: 145vh;
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  #root:has(> .faq-default) {
+    padding-bottom: 55vh;
+  }
+}

@@ -204,6 +204,14 @@
   }
 }
 
+@media (min-width: 1024px) and (min-height: 480px) {
+  .faq-default__intro {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+}
+
 @media (min-width: 1200px) {
   .faq-default__intro h2 {
     font-size: 4rem;
