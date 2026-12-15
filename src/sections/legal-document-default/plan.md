@@ -1,7 +1,7 @@
 # Legal document plan
 
 - **Section ID:** `legal-document-default`
-- **Revision:** `1.7`
+- **Revision:** `1.8`
 - **Status:** Implemented
 - **Products / variants:** JustEjari and JustConvert, both surfaces (`parchment` default, `ivory`)
 
@@ -134,3 +134,12 @@ the plugin those render as raw pipe characters — a silent content failure in a
 Internal links are plain `<a>` elements rather than router `Link`s. A full page load between two
 legal documents is correct behavior, and the alternative would add a router to the peer
 dependencies of every consumer of this library.
+
+## Revision 1.8 — Scroll behavior
+
+Use the shared painted banner on legal and 404 pages. Follow the Chris Eder
+article header's native depth effect. Translate only the clipped image from zero
+to 16% down over the first banner height of page scroll. Keep the fade and text
+in normal flow and preserve the configured crop. Verify reverse scrolling, a
+static image with reduced motion or unsupported timelines, and no animation
+when the image is absent.

@@ -1,7 +1,7 @@
 # Not found plan
 
 - **Section ID:** `not-found-default`
-- **Revision:** `1.0`
+- **Revision:** `1.1`
 - **Status:** Approved
 - **Products / variants:** JustEjari `*` route (web PRD-003). No variants
 
@@ -59,3 +59,12 @@ One `h1`. Links in a labelled `nav`, 44px targets, `focusBlue` outline. Banner `
 
 The page that uses it should set page `meta.robots` to `noindex`. Hosts serving the SPA with a
 200 status make this a soft 404; the meta tag keeps it out of search results.
+
+## Revision 1.1 — Scroll behavior
+
+Use the shared painted banner on legal and 404 pages. Follow the Chris Eder
+article header's native depth effect. Translate only the clipped image from zero
+to 16% down over the first banner height of page scroll. Keep the fade and text
+in normal flow and preserve the configured crop. Verify reverse scrolling, a
+static image with reduced motion or unsupported timelines, and no animation
+when the image is absent.

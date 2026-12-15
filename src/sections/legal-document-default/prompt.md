@@ -1,7 +1,7 @@
 # Legal document implementation prompt
 
 - **Section ID:** `legal-document-default`
-- **Revision:** `1.7`
+- **Revision:** `1.8`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -53,3 +53,12 @@ Build the section exactly as described in `plan.md`.
 3. Check the plan's acceptance criteria.
 4. If implementation changes a decision, update both `plan.md` and this file, then increment the
    shared Revision before completion.
+
+## Revision 1.8 — Scroll behavior
+
+Use the shared painted banner on legal and 404 pages. Follow the Chris Eder
+article header's native depth effect. Translate only the clipped image from zero
+to 16% down over the first banner height of page scroll. Keep the fade and text
+in normal flow and preserve the configured crop. Verify reverse scrolling, a
+static image with reduced motion or unsupported timelines, and no animation
+when the image is absent.

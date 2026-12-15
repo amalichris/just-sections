@@ -2,7 +2,8 @@
    into the page surface over its bottom 55%. Decorative; text sits below it. */
 .painted-banner {
   position: relative;
-  height: clamp(340px, 52vw, 640px);
+  --painted-banner-height: clamp(340px, 52vw, 640px);
+  height: var(--painted-banner-height);
   overflow: hidden;
 }
 
@@ -11,6 +12,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 100px) {
+    .painted-banner img {
+      animation: just-painted-banner-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--painted-banner-height);
+    }
+  }
+}
+
+@keyframes just-painted-banner-depth {
+  to { translate: 0 16%; }
 }
 
 .painted-banner__fade {
