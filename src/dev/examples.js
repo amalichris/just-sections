@@ -126,7 +126,19 @@ function exampleProps(type, fixture) {
   if (props.cta?.badge) result.cta = { ...props.cta, badge: { src: badge, alt: 'Download on the App Store' } }
   if (props.signature) result.signature = { name: props.signature.name, role: props.signature.role }
   if (props.media) result.media = { src: terrace, alt: 'Keys and a notebook on a sunlit terrace' }
-  if (type === 'not-found-default') result.title = 'This address is off the map.'
+  if (type === 'legal-document-default') {
+    result.header = { title: 'Terms', description: 'The terms that apply when you use Acme and its services.' }
+    result.banner = { src: dubai, alt: '' }
+    result.bannerFocal = '45%'
+  }
+  if (type === 'not-found-default') {
+    result.title = 'This address is off the map.'
+    result.bannerFocal = '55%'
+    result.links = [
+      { id: 'home', label: 'Home', href: '/' },
+      { id: 'calculator', label: 'Move-in cost calculator', href: '/move-in-costs' },
+    ]
+  }
   return result
 }
 
@@ -147,7 +159,7 @@ const names = {
   'header-default': 'Sticky navigation',
   'footer-default': 'Legal links',
   'move-in-calculator': 'Rent and fees',
-  'legal-document-default': 'Terms of service',
+  'legal-document-default': 'Painted document header',
   'not-found-default': 'Illustrated 404',
 }
 
