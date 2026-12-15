@@ -1,3 +1,4 @@
+import { examplesFor } from './examples'
 import sectionRegistry from '../sections/registry'
 
 /**
@@ -20,16 +21,45 @@ const fixturesBySection = Object.fromEntries(
   ]),
 )
 
-/**
- * Every registered section, in registry order, with its fixtures attached.
- *
- * A section registered without a `fixtures.js` still appears, carrying an empty
- * array — the gallery surfaces that as a gap to fill rather than hiding it.
- */
-export const sections = Object.keys(sectionRegistry).map((id) => ({
-  id,
-  fixtures: fixturesBySection[id] ?? [],
-}))
+// Presentation metadata only. Registry entries without a title still appear.
+const titles = {
+  'hero-split': 'Split hero',
+  'hero-default': 'Cover hero',
+  'benefits-carousel': 'Feature carousel',
+  'benefits-default': 'Feature grid',
+  'benefits-showcase': 'Scrolling showcase',
+  'benefits-list': 'Benefits list',
+  'how-it-works-default': 'Interactive walkthrough',
+  'how-it-works-list': 'Step list',
+  'story-default': 'Founder story',
+  'statement-reveal': 'Statement reveal',
+  'value-summary': 'Key figures',
+  'pricing-banner-default': 'Pricing banner',
+  'faq-default': 'FAQ accordion',
+  'header-default': 'Site header',
+  'footer-default': 'Site footer',
+  'move-in-calculator': 'Move-in calculator',
+  'legal-document-default': 'Legal document',
+  'not-found-default': '404 page',
+}
+
+function category(id) {
+  if (id.startsWith('hero-')) return 'Heroes'
+  if (id.startsWith('benefits-')) return 'Features'
+  if (id.startsWith('how-it-works-')) return 'How it works'
+  if (/^(story|statement|value)-/.test(id)) return 'Story & proof'
+  if (id.startsWith('pricing-')) return 'Pricing & CTAs'
+  if (id.startsWith('faq-')) return 'FAQs'
+  if (id.startsWith('header-')) return 'Navigation'
+  if (id.startsWith('footer-')) return 'Footers'
+  return 'Utilities & legal'
+}
+
+const order = Object.keys(titles)
+export const sections = Object.keys(sectionRegistry).map(id => {
+  const fixtures = fixturesBySection[id] ?? []
+  return { id, title: titles[id] ?? id, category: category(id), fixtures, examples: examplesFor(id, fixtures) }
+}).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
 
 export function getSection(sectionId) {
   return sections.find((section) => section.id === sectionId) ?? null

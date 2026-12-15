@@ -4,12 +4,12 @@ import './gallery.css'
 import './backdropLab.css'
 import './backdrops.css'
 
-import benefitContracts from './demo/justejari/assets/benefit-1-contracts.svg'
-import benefitGenerate from './demo/justejari/assets/benefit-2-generate.svg'
-import benefitFields from './demo/justejari/assets/benefit-3-fields.svg'
-import stepOpen from './demo/justejari/assets/step-1-open.svg'
-import stepFill from './demo/justejari/assets/step-2-fill.svg'
-import stepPdf from './demo/justejari/assets/step-3-pdf.svg'
+import benefitContracts from './media/benefit-1-contracts.svg'
+import benefitGenerate from './media/benefit-2-generate.svg'
+import benefitFields from './media/benefit-3-fields.svg'
+import stepOpen from './media/step-1-open.svg'
+import stepFill from './media/step-2-fill.svg'
+import stepPdf from './media/step-3-pdf.svg'
 
 /**
  * Candidate backdrops for the six media spots.

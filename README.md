@@ -73,35 +73,24 @@ npm install
 npm run dev
 ```
 
-| Route | What it is |
-| ----- | ---------- |
-| `/gallery` | Every registered section against its fixtures, at 375 / 430 / 768 / 1024 / 1440 |
-| `/` | JustEjari's full demo page, rendered the way a consumer renders one |
-| `/demo/justconvert` | JustConvert's full demo page, same purpose |
+Open `/gallery` (also the destination of `/`). Search by section or example and
+filter by purpose. Press `/` to focus search. The portfolio uses example content and
+artwork in `src/dev/`. The QA view at `/gallery?qa=1` uses each dossier's original
+fixtures, including edge cases and inputs expected to render nothing.
 
-Search the library by section or fixture name. Cards show scaled 1024px previews.
-Open a card to inspect the full-size frame and its example configuration. Inline imagery
-is abbreviated for readability. Copy the URL to share a selection, for example
-`/gallery/hero-split?fixture=minimal&width=375`.
+Open a section to select an example, edit content, toggle optional fields or replace
+images. Compare shows the current draft beside an unchanged example. Press `F` for
+a full-window preview, `Escape` to exit and `R` to replay when the page has focus.
+Reduced motion simulates the preference inside the preview only. The system preference
+still applies when the checkbox is off.
 
-The gallery checks sections in isolation; the demo pages check what `ProductPage` does around
-them — landmark slots, section order, and the spacing declared on adjacent-sibling pairs.
-
-The demo pages run on real content: `src/dev/demo/<product>/` holds a snapshot of that
-product's page config and its imagery, one per product currently building against this
-library. That is deliberate. Fixtures are written to exercise a prop contract, so they run
-short and generic — a hero looks fine with a six-word headline and a grey rectangle, and quite
-different with a real one and a photograph. Refining a section against production-like copy
-catches what neither the fixtures nor the build will.
-
-It is dev-only. `src/dev/` is excluded from the published package, so the **library itself
-ships no imagery and no product content** — `fixtures.js` uses inline placeholders generated
-by `src/sections/fixtureMedia.js`. The snapshot will drift from the live JustEjari page, which
-is fine: it is a rig for looking at sections, not a source of truth for anyone's copy.
-
-Previews render in an **iframe**, because a width-constrained `div` does not trigger media
-queries. The gallery shows the iframe's measured width beside the width chips — if that
-disagrees with the width you picked, the preview is lying and nothing you see is trustworthy.
+Frames use real 375, 430, 768, 1024 and 1440px viewports. Fit scales the frame visually.
+Actual size scrolls horizontally when necessary. Check the measured width before
+evaluating a breakpoint. Share a preset with its URL, for example
+`/gallery/hero-split?fixture=with-link&width=375`. Draft edits stay in memory until
+leaving the section. Copy config exports one JSON page entry with embedded images.
+For production, substitute the consuming site's optimized assets. The JSON panel keeps
+local paths for inspection. No gallery assets or product pages ship in the package.
 
 ## Adding a section
 
@@ -130,8 +119,8 @@ src/
     tokens.css            # --just-* design tokens, nothing else
     reset.css             # Global reset — standalone sites only
     fonts.css             # Outfit + Inter
-  dev/                    # Gallery + demo pages. Not published
-    demo/                 # One folder per product: snapshot of its page config + assets
+  dev/                    # Gallery and QA tools. Not published
+    media/                # Gallery-only artwork and example images
   main.jsx, App.jsx       # Dev harness entry. Not published
 docs/
   learnings.md            # Durable, non-obvious insights

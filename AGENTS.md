@@ -50,7 +50,7 @@ Follow this order for every section:
 
 ## Section gallery
 
-`npm run dev`, then open `/gallery`. It lists every section in `registry.js` and renders each against its `fixtures.js` at 375, 430, 768, 1024, and 1440.
+`npm run dev`, then open `/gallery` for the portfolio or `/gallery?qa=1` for fixture review. QA lists every section in `registry.js` and renders each against its `fixtures.js` at 375, 430, 768, 1024, and 1440.
 
 - Fixtures are discovered automatically from `src/sections/*/fixtures.js`; there is no second registry to keep in sync. A registered section with no fixtures is reported on the index rather than hidden.
 - Previews render in an iframe so CSS media queries see a real viewport. A width-constrained `div` would show the desktop layout squeezed and report the wrong breakpoint.
@@ -79,7 +79,7 @@ A published section library built with React 19 and Vite, consumed by each produ
 - `src/sections/types.js` holds the shared content typedefs; `src/sections/requireProps.js` is the shared required-prop guard.
 - `src/sections/_template/` is the starting template for a new section dossier and is not runtime code.
 - `src/sections/<section-id>/fixtures.js` supplies the gallery's sample configurations for that section; `src/sections/fixtureMedia.js` builds inline placeholder imagery for them so no fixture introduces an asset file.
-- `src/dev/` is the local development harness — the section gallery plus `DemoPage.jsx`. The gallery checks sections in isolation; the demo pages check what `ProductPage` does around them, and do it against real content: `src/dev/demo/<product>/` holds a snapshot of that product's page config and its imagery, one folder per product currently building against this library (`justejari` at `/`, `justconvert` at `/demo/justconvert`), because a section can look fine under short generic fixtures and fall apart under real copy lengths and a real photograph. Each snapshot is dev-only and will drift from its live page, which is fine — it is a rig for looking at sections, not a source of truth. Iterating on a section against a product's real content is faster here than round-tripping a tag through that product's `web/` department; port the finished config back once the section is right. `src/dev/` is excluded from the published package, so the library itself stays product-agnostic and asset-free, and it is the only place `import.meta.glob` or other Vite-specific APIs may be used.
+- `src/dev/` contains the portfolio and QA gallery. The portfolio uses `examples.js` and gallery-only artwork from `media/`. QA uses the original dossier fixtures. Full pages belong in the consuming products. `src/dev/` is excluded from the published package and is the only place Vite-specific APIs such as `import.meta.glob` may be used.
 - `src/styles/tokens.css` declares the `--just-*` design tokens and nothing else; `src/styles/reset.css` holds the global reset and base element styles; `src/styles/fonts.css` loads Outfit and Inter. A host application embedding a section imports `tokens.css` only — `reset.css` would fight its own global styles.
 - `public/` holds dev-harness assets only — currently just `favicon.svg`. Sections ship no imagery: every image a section renders is supplied by page configuration, and fixtures use `fixtureMedia.js` rather than files.
 - `docs/design-system/design.md` points at `just-design-system`, the family-level design authority. Read `foundations.md` and `surfaces/web.md` there.

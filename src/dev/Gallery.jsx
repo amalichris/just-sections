@@ -1,11 +1,32 @@
-import { useState, useRef, useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { VIEWPORTS, getFixture, getSection, sections } from './galleryData'
+import {
+  ArrowUpRight, BadgeDollarSign, BookOpen, Boxes, ChevronRight, CircleHelp, Columns2,
+  FlaskConical, GalleryHorizontal, LayoutGrid, List, ListOrdered, Menu, PanelBottom,
+  PanelsTopLeft, Search, Shapes, X,
+} from 'lucide-react'
+import { getSection, sections } from './galleryData'
+import Workshop from './Workshop'
 import './gallery.css'
 
-function Thumbnail({ section }) {
+const categories = {
+  'All sections': LayoutGrid,
+  Heroes: PanelsTopLeft,
+  Features: Shapes,
+  'How it works': ListOrdered,
+  'Story & proof': BookOpen,
+  'Pricing & CTAs': BadgeDollarSign,
+  FAQs: CircleHelp,
+  Navigation: Menu,
+  Footers: PanelBottom,
+  'Utilities & legal': Boxes,
+}
+
+function Thumbnail({ section, qa }) {
   const box = useRef(null)
-  const fixture = getFixture(section.id, 'default')
+  const compact = ['header-default', 'footer-default'].includes(section.id)
+  const fixtures = qa ? section.fixtures : section.examples
+  const fixture = fixtures.find(f => f.id === 'default') ?? fixtures[0]
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
       entry.target.style.setProperty('--preview-scale', entry.contentRect.width / 1024)
@@ -15,187 +36,128 @@ function Thumbnail({ section }) {
   }, [])
 
   return (
-    <span ref={box} className="gallery__thumbnail" inert>
+    <div className={compact ? 'thumb compact' : 'thumb'} ref={box} inert aria-hidden="true">
       {fixture && (
-        <iframe title={section.id} loading="lazy" tabIndex={-1}
-          src={`/gallery/frame/${section.id}/${fixture.id}`} />
+        <iframe title={section.title} loading="lazy" tabIndex={-1}
+          src={`/gallery/frame/${section.id}/${fixture.id}?${qa ? '' : 'example&'}reduce`} />
       )}
-    </span>
+    </div>
   )
 }
 
 export function GalleryIndex() {
   const [params, setParams] = useSearchParams()
+  const search = useRef(null)
+  const qa = params.has('qa')
   const query = params.get('q') ?? ''
-  const visible = sections.filter(({ id, fixtures }) =>
-    [id.replaceAll('-', ' '), id, ...fixtures.map(item => item.label)]
+  const list = params.get('view') === 'list'
+  const group = Object.hasOwn(categories, params.get('category')) ? params.get('category') : 'All sections'
+  const samples = section => qa ? section.fixtures : section.examples
+  const matches = sections.filter(section =>
+    [section.title, section.id, section.category, ...samples(section).map(f => f.label)]
       .some(text => text.toLowerCase().includes(query.trim().toLowerCase())),
   )
-  const missingFixtures = sections.filter(section => !section.fixtures.length)
+  const visible = matches.filter(section => group === 'All sections' || section.category === group)
+
+  function update(key, value) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
+
+  useEffect(() => {
+    function focusSearch(event) {
+      if (event.key === '/' && !event.metaKey && !event.ctrlKey && event.target !== search.current) {
+        event.preventDefault()
+        search.current.focus()
+      }
+    }
+    window.addEventListener('keydown', focusSearch)
+    return () => window.removeEventListener('keydown', focusSearch)
+  }, [])
 
   return (
-    <div className="gallery">
-      <header className="gallery__masthead">
-        <nav className="gallery__demos" aria-label="Full page previews">
-          <strong>Just Sections</strong>
-          <Link to="/">JustEjari ↗</Link>
-          <Link to="/demo/justconvert">JustConvert ↗</Link>
+    <div className="library catalogue">
+      <aside className="rail">
+        <Link className="identity" to="/gallery">
+          <span><GalleryHorizontal size={20} /></span> Just Sections
+        </Link>
+        <nav aria-label="Gallery modes" className="modes">
+          <Link to="/gallery" aria-current={!qa ? 'page' : undefined}><Columns2 /> Portfolio</Link>
+          <Link to="/gallery?qa=1" aria-current={qa ? 'page' : undefined}><FlaskConical /> QA fixtures</Link>
         </nav>
-        <h1 className="gallery__title">Section library</h1>
-        <div className="gallery__filter">
-          <input type="search" aria-label="Filter sections and fixtures"
-            placeholder="Search sections and fixtures" value={query}
-            onChange={event => setParams(event.target.value ? { q: event.target.value } : {}, { replace: true })} />
-          <span role="status">{visible.length} of {sections.length} sections</span>
+        <nav aria-label="Categories" className="groups">
+          <p>Categories</p>
+          {Object.entries(categories).map(([name, Icon]) => (
+            <button key={name} aria-pressed={name === group}
+              onClick={() => update('category', name === 'All sections' ? null : name)}>
+              <Icon />{name}
+              <span>{name === 'All sections' ? matches.length : matches.filter(s => s.category === name).length}</span>
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <main className="collection">
+        <header className="collection-head">
+          <div>
+            <p className="crumb">{qa ? 'Quality assurance' : 'Portfolio'} <ChevronRight /> {group}</p>
+            <h1>{qa && group === 'All sections' ? 'QA fixtures' : group}</h1>
+          </div>
+          <div className="tools">
+            <label className="searchbox">
+              <Search />
+              <input ref={search} type="search" aria-label="Search sections" placeholder="Search sections"
+                value={query} onChange={event => update('q', event.target.value)}
+                onKeyDown={event => { if (event.key === 'Escape') update('q', '') }} />
+              {!query && <kbd>/</kbd>}
+            </label>
+            <div className="switch">
+              <button aria-pressed={!list} aria-label="Grid view" onClick={() => update('view', null)}><LayoutGrid /></button>
+              <button aria-pressed={list} aria-label="List view" onClick={() => update('view', 'list')}><List /></button>
+            </div>
+          </div>
+        </header>
+        <div className="summary" role="status">
+          {visible.length} {visible.length === 1 ? 'section' : 'sections'} · {visible.reduce((n, s) => n + samples(s).length, 0)} {qa ? 'fixtures' : 'examples'}
+          {query && <button onClick={() => update('q', '')}><X /> Clear search</button>}
         </div>
-      </header>
-
-      {missingFixtures.length > 0 && (
-        <p className="gallery__warning">
-          {missingFixtures.length} registered{' '}
-          {missingFixtures.length === 1 ? 'section has' : 'sections have'} no{' '}
-          <code>fixtures.js</code>: {missingFixtures.map((section) => section.id).join(', ')}
-        </p>
-      )}
-
-      <ul className="gallery__list">
-        {visible.map(section => (
-          <li key={section.id}>
-            <Link className="gallery__item" to={`/gallery/${section.id}${query ? '?' + params : ''}`}>
-              <Thumbnail section={section} />
-              <span className="gallery__caption">
-                {section.id}
-                <span className="gallery__item-meta">{section.fixtures.length} fixtures</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+        {!visible.length && <p className="no-results">No matching sections. <Link to={qa ? '/gallery?qa=1' : '/gallery'}>Clear filters</Link></p>}
+        <ul className={list ? 'cards rows' : 'cards'}>
+          {visible.map(section => {
+            const count = samples(section).length
+            const match = samples(section).find(f => f.label.toLowerCase().includes(query.trim().toLowerCase()))
+            const target = new URLSearchParams(params)
+            if (query.trim() && match && !section.title.toLowerCase().includes(query.trim().toLowerCase())) {
+              target.set('fixture', match.id)
+            }
+            return (
+              <li key={section.id}>
+                <Link className="sample" to={{ pathname: '/gallery/' + section.id, search: target.toString() }}>
+                  <Thumbnail section={section} qa={qa} />
+                  <div className="caption">
+                    <div>
+                      <h2>{section.title}</h2>
+                      <small>{qa ? section.id : section.category} · {count || 'No'} {qa ? 'fixtures' : 'examples'}</small>
+                    </div>
+                    <ArrowUpRight />
+                  </div>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </main>
     </div>
   )
 }
 
-/**
- * One section, previewed in an iframe at a selectable width.
- */
 export function GallerySection() {
   const { sectionId } = useParams()
   const section = getSection(sectionId)
-  const [params, setParams] = useSearchParams()
-  const fixtureId = params.get('fixture')
-  const width = VIEWPORTS.find(view => view.width === Number(params.get('width')))?.width ?? 1024
-  function select(key, value) {
-    setMeasured(null)
-    setParams(previous => {
-      previous.set(key, value)
-      return previous
-    }, { replace: true })
+  if (!section?.fixtures.length) {
+    return <p className="no-results">No previews available. <Link to="/gallery">All sections</Link></p>
   }
-  const [measured, setMeasured] = useState(null)
-
-  // Read the iframe's real viewport width rather than trusting the width we
-  // asked for. A border, a classic scrollbar, or page zoom can all shave pixels
-  // off, and a preview that is 2px narrow silently renders the breakpoint below
-  // the one you selected.
-  function measureFrame(event) {
-    try {
-      setMeasured(event.currentTarget.contentWindow?.innerWidth ?? null)
-    } catch {
-      setMeasured(null)
-    }
-  }
-
-  if (!section) {
-    return (
-      <div className="gallery">
-        <p className="gallery__warning">
-          No section registered for “{sectionId}”. <Link to="/gallery">Back to the index.</Link>
-        </p>
-      </div>
-    )
-  }
-
-  const fixture = getFixture(sectionId, fixtureId)
-  const activeFixtureId = fixture?.id ?? null
-
-  return (
-    <div className="gallery">
-      <header className="gallery__masthead">
-        <Link className="gallery__back" to={{ pathname: '/gallery', search: params.has('q') ? '?' + new URLSearchParams({ q: params.get('q') }) : '' }}>
-          ← All sections
-        </Link>
-        <h1 className="gallery__title">{section.id}</h1>
-      </header>
-
-      {section.fixtures.length === 0 ? (
-        <p className="gallery__warning">
-          This section has no <code>fixtures.js</code>. Add one to its dossier so it can be built
-          and reviewed without a full page config.
-        </p>
-      ) : (
-        <>
-          <div className="gallery__controls">
-            <div className="gallery__control-group" role="group" aria-label="Fixture">
-              {section.fixtures.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  className="gallery__chip"
-                  aria-pressed={entry.id === activeFixtureId}
-                  onClick={() => activeFixtureId !== entry.id && select('fixture', entry.id)}
-                >
-                  {entry.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="gallery__control-group" role="group" aria-label="Viewport width">
-              {VIEWPORTS.map((viewport) => (
-                <button
-                  key={viewport.width}
-                  type="button"
-                  className="gallery__chip"
-                  aria-pressed={viewport.width === width}
-                  onClick={() => width !== viewport.width && select('width', viewport.width)}
-                  title={viewport.note}
-                >
-                  {viewport.label}
-                </button>
-              ))}
-            </div>
-
-            <span
-              className={`gallery__measure${measured !== null && measured !== width ? ' gallery__measure--mismatch' : ''}`}
-            >
-              {measured === null ? '—' : `actual ${measured}px`}
-            </span>
-          </div>
-
-          {fixture?.note && <p className="gallery__note">{fixture.note}</p>}
-
-          {fixture?.expectsNothing && (
-            <p className="gallery__expectation">
-              Expected: renders nothing, and reports the omission in the browser console.
-            </p>
-          )}
-
-          <details className="gallery__config">
-            <summary>View configuration</summary>
-            <pre>{JSON.stringify({ type: sectionId, props: fixture.props }, (_, value) =>
-              typeof value === 'string' && value.startsWith('data:') ? '[fixture image]' : value, 2)}</pre>
-          </details>
-          <div className="gallery__stage">
-            <iframe
-              key={`${sectionId}-${activeFixtureId}-${width}`}
-              className="gallery__viewport"
-              style={{ width: `${width}px` }}
-              title={`${sectionId} — ${fixture?.label ?? ''} at ${width}px`}
-              src={`/gallery/frame/${sectionId}/${activeFixtureId}`}
-              onLoad={measureFrame}
-            />
-          </div>
-        </>
-      )}
-    </div>
-  )
+  return <Workshop key={sectionId} section={section} />
 }
