@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import sectionRegistry from './sections/registry'
 import './ProductPage.css'
 
@@ -37,6 +37,7 @@ import './ProductPage.css'
  * }} props
  */
 export default function ProductPage({ config, onInteraction }) {
+  const page = useRef(null)
   const sections = config?.sections ?? []
   usePageMeta(config?.meta)
   const hasCoverHero = sections.some(
@@ -79,8 +80,9 @@ export default function ProductPage({ config, onInteraction }) {
   // header and footer painted while it resolves, with no layout-shifting
   // skeleton to swap out.
   return (
-    <div className={`product-page${hasCoverHero ? ' product-page--cover-hero' : ''}`}>
+    <div ref={page} className={`product-page${hasCoverHero ? ' product-page--cover-hero' : ''}`}>
       <Suspense fallback={null}>
+        <SectionEntrances page={page} sections={sections} />
         {sectionsIn('header')}
         <main>{sectionsIn('main')}</main>
         {sectionsIn('footer')}
@@ -150,4 +152,50 @@ function setHeadElement(tag, match, attribute, value) {
   document.head.appendChild(element)
 
   return () => element.remove()
+}
+
+// Mount inside Suspense so the lazy document and its siblings exist before observing.
+// Only animate ordinary flow content. Pinned stories and tools manage their own motion.
+function SectionEntrances({ page, sections }) {
+  useEffect(() => {
+    if (!window.IntersectionObserver || !Element.prototype.animate) return
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    if (!motion.matches) return
+
+    const active = new Map()
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        if (!motion.matches || target.matches(':focus-within, :target')) continue
+        const fade = target.animate({ opacity: [0.35, 1] }, { duration: 200, easing: 'ease-out' })
+        const animations = [fade]
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+          animations.push(target.animate({ translate: ['0 8px', '0 0'] }, {
+            duration: 400, easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+          }))
+        }
+        active.set(target, animations)
+        animations.at(-1).onfinish = () => active.delete(target)
+      }
+    })
+    const root = page.current
+    const candidates = root.querySelectorAll(
+      ':scope > main > :is(.benefits-default, .benefits-list, .benefits-carousel, .how-it-works-list, .story-default, .pricing-banner-default, .faq-default), :scope > .footer-default',
+    )
+    for (const section of candidates) {
+      if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section)
+    }
+    function stop() {
+      observer.disconnect()
+      active.forEach(animations => animations.forEach(animation => animation.cancel()))
+      active.clear()
+    }
+    motion.addEventListener('change', stop)
+    return () => {
+      stop()
+      motion.removeEventListener('change', stop)
+    }
+  }, [page, sections])
+  return null
 }
