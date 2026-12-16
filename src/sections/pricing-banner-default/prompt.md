@@ -1,7 +1,7 @@
 # Pricing banner default implementation prompt
 
 - **Section ID:** `pricing-banner-default`
-- **Revision:** `0.8`
+- **Revision:** `0.9`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -34,3 +34,5 @@ Build the centered, full-width Just acquisition banner exactly as described in `
 ## Editorial landing update
 
 Add optional `offer` content with a required trial heading, trial description, price, unit and description, along with optional payment terms. In this presentation render the title and CTA on one side and the offer on the other. Stack on small screens. Keep previous card and band layouts when the offer is omitted.
+
+Revision 0.9 supersedes earlier motion guidance. Ease warm charcoal into the dark surface on entry. Maintain text contrast and keep the CTA live. Check mobile, tablet, desktop and immediate final states with reduced motion.

@@ -681,3 +681,15 @@
     object-position: center top;
   }
 }
+
+@keyframes carousel-settle {
+  from { translate: 0 8px; scale: .985; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .benefits-carousel__card--selected .benefits-carousel__media {
+    animation: carousel-settle 400ms cubic-bezier(.32,.72,0,1) 60ms backwards;
+  }
+  .benefits-carousel__item--open .benefits-carousel__media {
+    animation: carousel-settle 280ms cubic-bezier(.32,.72,0,1) backwards;
+  }
+}

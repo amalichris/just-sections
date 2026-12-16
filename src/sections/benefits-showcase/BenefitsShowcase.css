@@ -369,3 +369,25 @@
     font-size: 1.25rem;
   }
 }
+
+@keyframes showcase-arrive {
+  from { scale: .975; translate: 0 6px; }
+  to { scale: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .benefits-showcase__viewport--pinned .benefits-showcase__media {
+    scale: calc(1 - .04 * var(--showcase-distance));
+    translate: 0 calc(12px * var(--showcase-distance));
+    transform-origin: bottom;
+  }
+  @supports (animation-timeline: view(inline)) {
+    .benefits-showcase__viewport:not(.benefits-showcase__viewport--pinned) .benefits-showcase__card {
+      view-timeline: --showcase-card inline;
+    }
+    .benefits-showcase__viewport:not(.benefits-showcase__viewport--pinned) .benefits-showcase__media {
+      animation: showcase-arrive linear both;
+      animation-timeline: --showcase-card;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}

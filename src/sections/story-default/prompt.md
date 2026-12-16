@@ -1,7 +1,7 @@
 # Story implementation prompt
 
 - **Section ID:** `story-default`
-- **Revision:** `0.3`
+- **Revision:** `0.4`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -24,3 +24,5 @@
 1. `npm run lint` and `npm run build`.
 2. Review every fixture in `/gallery/story-default` at 375, 430, 768, 1024 and 1440.
 3. If a decision changes, update both files and increment the shared Revision.
+
+Revision 0.4 supersedes earlier motion guidance. Reveal the photo within its crop, with shallow scroll depth on supported browsers. Leave the signature and text static. Check mobile, tablet, desktop and immediate final states with reduced motion.

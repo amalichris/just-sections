@@ -1,7 +1,7 @@
 # Default benefits plan
 
 - **Section ID:** `benefits-default`
-- **Revision:** `1.2`
+- **Revision:** `1.3`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page value/benefit section; first consumer is the JustEjari page
 
@@ -135,3 +135,5 @@ Composed into `src/pages/justejari/page.config.js` under id `benefits`, replacin
 Media is page-owned: this library ships no imagery, so a consuming page supplies real captures without touching this section. `fixtures.js` uses generated placeholders from `src/sections/fixtureMedia.js`, and its card copy is preview copy, not final product wording.
 
 Invalid item counts and incomplete nested fields are render guards. The section does not silently drop content or render an odd grid; page authors must cut or move additional benefits explicitly.
+
+Revision 1.3 supersedes earlier motion guidance. Stagger the media crops on desktop. Reveal each image independently on phones. Leave text and card positions fixed. Check mobile, tablet, desktop and immediate final states with reduced motion.

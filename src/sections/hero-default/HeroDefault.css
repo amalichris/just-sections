@@ -228,7 +228,7 @@
 
 /* Painted backdrop (web §9 "Painted imagery"): no blur so the brushwork stays
    visible, a light parchment veil behind the copy, and a fade into the page at
-   the bottom. It scrolls with the page: no parallax, no pinned cover. */
+   the bottom. The painting drifts within its crop without pinning the cover. */
 .hero-default--painted .hero-default__glass {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -303,4 +303,39 @@
 
 .hero-default-editorial__heading:first-child {
   padding-block-start: 128px;
+}
+
+@keyframes cover-paint {
+  from { transform: scale(1.055); opacity: .65; }
+}
+@keyframes cover-line {
+  from { opacity: .35; translate: 0 8px; }
+}
+@keyframes cover-depth {
+  to { translate: 0 3%; }
+}
+.hero-default--painted h1 > span { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-default--painted .hero-default__backdrop img {
+    animation: cover-paint 720ms cubic-bezier(.32,.72,0,1) backwards;
+  }
+  .hero-default--painted h1 > span,
+  .hero-default--painted .hero-default__content p {
+    animation: cover-line 400ms cubic-bezier(.32,.72,0,1) calc(60ms + 70ms * var(--hero-line, 3)) backwards;
+  }
+  @supports (animation-timeline: view()) {
+    .hero-default--painted .hero-default__backdrop {
+      view-timeline-name: --cover;
+    }
+    .hero-default--painted .hero-default__backdrop img {
+      scale: 1.07;
+      animation-name: cover-paint, cover-depth;
+      animation-duration: 720ms, auto;
+      animation-timing-function: cubic-bezier(.32,.72,0,1), linear;
+      animation-fill-mode: backwards, both;
+      animation-timeline: auto, --cover;
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
 }

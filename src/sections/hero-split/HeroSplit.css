@@ -210,14 +210,14 @@
   object-fit: cover;
   object-position: 50% 0;
   opacity: 0;
-  /* The outgoing screen leaves before the frame changes shape... */
-  transition: opacity 200ms ease-out;
+  /* Hold the outgoing capture under its replacement as the frame changes shape. */
+  transition: opacity 200ms ease-out 100ms;
 }
 
 .split-hero__screen img.is-on {
   opacity: 1;
-  /* ...and the next one arrives as the frame settles. */
-  transition: opacity 200ms ease-out 200ms;
+  transition: opacity 280ms ease-out;
+  z-index: 1;
 }
 
 .split-hero__fade {
@@ -350,4 +350,17 @@
   .split-hero__action:hover svg {
     transform: none;
   }
+}
+
+@keyframes split-arrive {
+  from { opacity: .4; translate: 0 var(--split-rise, 8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .split-hero__device {
+    --split-rise: clamp(12px, 2vw, 28px);
+    animation: split-arrive 560ms var(--split-ease) backwards;
+  }
+  .split-hero__title > * { animation: split-arrive 400ms var(--split-ease) 80ms backwards; }
+  .split-hero__title > :nth-child(2) { animation-delay: 150ms; }
+  .split-hero__title > :nth-child(n+3) { animation-delay: 220ms; }
 }

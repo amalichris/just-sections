@@ -1,7 +1,7 @@
 # Default how-it-works implementation prompt
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.14`
+- **Revision:** `1.15`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -43,3 +43,5 @@ Build the configurable process section described in `plan.md`.
 3. Verify: the panel pins and tracks the centred step on desktop; the accordion opens step 1 by default and keeps one step open; keyboard activation, focus visibility, and 44px targets on every trigger; reduced motion drops transitions and press scale while media still switches.
 4. Check the plan's acceptance criteria.
 5. If implementation changes a decision, update `plan.md` and this file together and increment the shared Revision.
+
+Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the viewport centre through each marker, retaining the static active segment for reduced motion. Dissolve imagery over the outgoing layer and ease backdrop changes. Preserve the tap accordion. Check mobile, tablet, desktop and immediate final states with reduced motion.

@@ -233,3 +233,15 @@
     transform: none;
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-default__item button:hover .faq-default__icon { color: var(--just-color-sienna); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-default__answer p {
+    translate: 0 -4px;
+    transition: translate 200ms cubic-bezier(.32,.72,0,1);
+  }
+  .faq-default__item--open .faq-default__answer p { translate: 0 0; }
+  .faq-default__item--open .faq-default__answer { transition-delay: 0s, 40ms; }
+}

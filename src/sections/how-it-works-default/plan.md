@@ -1,7 +1,7 @@
 # Default how-it-works plan
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.14`
+- **Revision:** `1.15`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page process section; first consumer is the JustEjari page
 
@@ -211,3 +211,5 @@ Composed into `src/pages/justejari/page.config.js` under id `how-it-works`, repl
 The desktop `IntersectionObserver` uses a `-45% 0px -45% 0px` `rootMargin`, so the active step is whichever text block crosses the middle 10% of the viewport. Between steps no entry intersects and the previous step stays active, which is the intended behaviour rather than a gap. Where `IntersectionObserver` is unavailable, step 1 stays active and the section degrades to a static split.
 
 Step screens are page-owned: this library ships no imagery. `fixtures.js` uses generated placeholders from `src/sections/fixtureMedia.js`; step copy in the fixture is preview copy.
+
+Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the viewport centre through each marker, retaining the static active segment for reduced motion. Dissolve imagery over the outgoing layer and ease backdrop changes. Preserve the tap accordion. Check mobile, tablet, desktop and immediate final states with reduced motion.

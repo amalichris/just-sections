@@ -1,7 +1,7 @@
 # Story plan
 
 - **Section ID:** `story-default`
-- **Revision:** `0.3`
+- **Revision:** `0.4`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page prose section. First expected consumer is the JustConvert Emirates campaign page (founder note)
 
@@ -70,3 +70,5 @@ One `h2`; paragraphs as `p`; the avatar carries page-supplied `alt` (normally `"
 
 - **0.2:** photo and avatar lose their Ring and sit plainly on the page (user review, 2026-09-19); added the `mediaCorners` variant. Gallery fixtures use `fixtureMedia`'s new `photo` placeholder, because the default `panel` placeholder draws its own inset border and read as a frame the section does not render.
 - **0.3:** added `mediaOnMobile` and `mediaOnTablet` (user request, 2026-09-19).
+
+Revision 0.4 supersedes earlier motion guidance. Reveal the photo within its crop, with shallow scroll depth on supported browsers. Leave the signature and text static. Check mobile, tablet, desktop and immediate final states with reduced motion.

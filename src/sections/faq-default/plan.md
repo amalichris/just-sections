@@ -1,7 +1,7 @@
 # Default FAQ plan
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.2`
+- **Revision:** `1.3`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page FAQ; initial JustEjari preview fixture
 
@@ -83,3 +83,5 @@ of its grid cell and hold it 112px below the viewport top until the last row
 passes. Skip the section entrance in this mode. Keep shorter windows in flow
 and retain the stacked layout below 1024px. Verify opening and closing items,
 keyboard focus, header clearance and release at the last divider.
+
+Revision 1.3 supersedes earlier motion guidance. Add fine-pointer icon feedback and a short answer rise synchronized with the disclosure. Keep the existing focus and button semantics. Check mobile, tablet, desktop and immediate final states with reduced motion.

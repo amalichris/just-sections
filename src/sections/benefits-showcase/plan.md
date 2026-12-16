@@ -1,7 +1,7 @@
 # Benefits showcase plan
 
 - **Section ID:** `benefits-showcase`
-- **Revision:** `0.8`
+- **Revision:** `0.9`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page breadth section; `mediaBackdrop` variant per card. First expected consumer is JustConvert
 
@@ -267,3 +267,5 @@ Measure overflow in every mode. Centre only rows that fit. Preserve both gutters
 and allow native scrolling from first to last card when reduced motion disables
 pinning. Only overflowing native rails get a named keyboard stop. Reset horizontal
 scroll when switching into pinned mode. Check both ends at 1024px and 1440px.
+
+Revision 0.9 supersedes earlier motion guidance. Use the pinned rail progress to shift depth inside each frame. On native rails use an inline view timeline where available. Keep captions still. Check mobile, tablet, desktop and immediate final states with reduced motion.

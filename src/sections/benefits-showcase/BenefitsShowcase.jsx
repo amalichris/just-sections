@@ -288,7 +288,13 @@ export default function BenefitsShowcase({
                 }
               >
                 {items.map((item, index) => (
-                  <li key={item.id} className="benefits-showcase__card">
+                  <li
+                    key={item.id}
+                    className="benefits-showcase__card"
+                    style={isPinned ? {
+                      '--showcase-distance': Math.min(1, Math.abs(progress * (items.length - 1) - index)),
+                    } : undefined}
+                  >
                     <div
                       className={`benefits-showcase__frame${
                         item.mediaBackdrop

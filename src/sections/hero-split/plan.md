@@ -1,7 +1,7 @@
 # Split demonstration hero
 
 - **Section ID:** `hero-split`
-- **Revision:** `1.0`
+- **Revision:** `1.1`
 
 ## Conversion goal
 
@@ -30,3 +30,5 @@ Allow long accents to wrap. Check keyboard, touch and mouse selection, a 4.2s ho
 screen, optional final 900ms tap cue, 2.2s rest, pause and resume. Reduced motion stops
 cycling and spatial feedback immediately. Verify unique heading references, 44px targets,
 screen reader description, invalid fixture and no overflow.
+
+Revision 1.1 supersedes earlier motion guidance. Bring the device and headline words in sequence. Crossfade outgoing and incoming screens without an empty frame. Preserve pause and manual selection. Check mobile, tablet, desktop and immediate final states with reduced motion.

@@ -22,7 +22,7 @@ const DEVICE_OFFSET_MAX = 56
  * @param {'default' | 'optical-cover' | 'editorial'} [props.layout] Optional optical cover or painted, title-only editorial composition.
  * @param {'glass' | 'painted'} [props.backdrop='glass'] `painted` shows a painting
  *   without blur under a light parchment veil, fading into the page at the bottom,
- *   with no parallax and no pinned cover (web §9 "Painted imagery").
+ *   with shallow scroll depth and no pinned cover (web §9 "Painted imagery").
  * @param {string} [props.id] Section id, defaults to `top`.
  */
 export default function HeroDefault({ title, subtitle, cta, background, media, layout = 'default', backdrop = 'glass', id = 'top' }) {
@@ -116,7 +116,11 @@ export default function HeroDefault({ title, subtitle, cta, background, media, l
       </div>
 
       <div className="hero-default__content">
-        <h1 id={titleId}>{title}</h1>
+        <h1 id={titleId}>
+          {painted && typeof title === 'string' ? title.split('\n').map((line, index) => (
+            <span key={index} style={{ '--hero-line': Math.min(index, 3) }}>{index > 0 ? ' ' : null}{line}</span>
+          )) : title}
+        </h1>
         {subtitle ? <p>{subtitle}</p> : null}
         {cta ? (
           <a

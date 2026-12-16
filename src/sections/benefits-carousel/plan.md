@@ -1,7 +1,7 @@
 # Benefits carousel plan
 
 - **Section ID:** `benefits-carousel`
-- **Revision:** `0.11`
+- **Revision:** `0.12`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page feature section; `mediaBackdrop` variant per item. First expected consumer is JustConvert's main landing page
 
@@ -207,3 +207,5 @@ incoming card reaches full opacity in about 400ms while the outgoing stays opaqu
 reduced motion as above; build, lint and pack audit.
 
 Revision 0.11 enforces the nonblank label requirement. The blank-pill-label fixture must render nothing at every gallery width. The pill-labels fixture retains its short labels.
+
+Revision 0.12 supersedes earlier motion guidance. Settle screenshots inside the dissolving panel, with a shorter rise on phone disclosure. Preserve tab focus and rail gestures. Check mobile, tablet, desktop and immediate final states with reduced motion.

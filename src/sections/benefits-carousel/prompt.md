@@ -1,7 +1,7 @@
 # Benefits carousel implementation prompt
 
 - **Section ID:** `benefits-carousel`
-- **Revision:** `0.11`
+- **Revision:** `0.12`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -85,3 +85,5 @@ select a pill after a 90ms dwell, cancelled on leave, without moving focus. Card
 transition colour over 300ms. Reduced motion: no transitions. See plan.md, revision 0.10.
 
 Revision 0.11 checks the trimmed length of a supplied pill label without modifying displayed copy. Keep the title fallback for omitted labels and verify both label fixtures at all five widths.
+
+Revision 0.12 supersedes earlier motion guidance. Settle screenshots inside the dissolving panel, with a shorter rise on phone disclosure. Preserve tab focus and rail gestures. Check mobile, tablet, desktop and immediate final states with reduced motion.

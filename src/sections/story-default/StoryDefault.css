@@ -186,3 +186,18 @@
     font-size: 4rem;
   }
 }
+
+@keyframes story-drift {
+  from { translate: 0 -3%; }
+  to { translate: 0 3%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story-default__photo { view-timeline-name: --story-photo; }
+    .story-default__photo img {
+      scale: 1.07;
+      animation: story-drift linear both;
+      animation-timeline: --story-photo;
+    }
+  }
+}

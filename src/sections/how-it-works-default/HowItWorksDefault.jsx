@@ -153,51 +153,37 @@ export default function HowItWorksDefault({
   useEffect(() => {
     if (!isDesktop || !stepsAreValid) return undefined
 
-    // Nothing in the pinned composition moves, so the observer watches a column
-    // of empty markers laid down the scroll track instead. Marker N crossing
-    // the middle of the viewport means the reader has scrolled into step N.
-    const inBand = new Set()
-
-    // Entries arrive in unspecified order and a fast flick can put more than
-    // one marker in the band, so "last intersecting entry wins" could land on a
-    // step already scrolled past. Distance to centre is order-independent.
-    function resolveActiveStep() {
-      const viewportMiddle = window.innerHeight / 2
-      let nearestNode = null
-      let nearestDistance = Number.POSITIVE_INFINITY
-
-      for (const node of inBand) {
-        const rect = node.getBoundingClientRect()
-        const distance = Math.abs(rect.top + rect.height / 2 - viewportMiddle)
-
-        if (distance < nearestDistance) {
-          nearestDistance = distance
-          nearestNode = node
-        }
-      }
-
-      // Between markers nothing is in the band; holding the current step is the
-      // intended reading, not a gap to fill.
-      if (nearestNode) setActiveStepId(nearestNode.dataset.stepId)
+    const markers = steps.map(step => markerNodes.current.get(step.id))
+    const track = markers[0]?.closest('.how-it-works-default__scroll-track')
+    if (!track) return
+    const rows = track.querySelectorAll('.how-it-works-default__step')
+    let frame
+    let previous
+    // Equal-height markers share one reading line for the screenshot and rail.
+    function update() {
+      frame = undefined
+      const { top, height } = markers[0].getBoundingClientRect()
+      if (!height) return
+      const position = Math.max(0, Math.min(steps.length, (window.innerHeight / 2 - top) / height))
+      if (position === previous) return
+      previous = position
+      const index = Math.min(steps.length - 1, Math.floor(position))
+      setActiveStepId(steps[index].id)
+      rows.forEach((row, i) => {
+        row.style.setProperty('--step-fill', Math.max(0, Math.min(1, position - i)))
+      })
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) inBand.add(entry.target)
-          else inBand.delete(entry.target)
-        }
-
-        resolveActiveStep()
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-
-    for (const node of markerNodes.current.values()) {
-      if (node) observer.observe(node)
+    function schedule() {
+      if (frame === undefined) frame = requestAnimationFrame(update)
     }
-
-    return () => observer.disconnect()
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
   }, [isDesktop, steps, stepsAreValid])
 
   function registerMarker(stepId, node) {

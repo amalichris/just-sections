@@ -1,7 +1,7 @@
 # Default benefits implementation prompt
 
 - **Section ID:** `benefits-default`
-- **Revision:** `1.2`
+- **Revision:** `1.3`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -35,3 +35,5 @@ Build the configurable benefits section described in `plan.md`.
 3. Confirm the proof line is readable without hover, images reserve their space before loading, and no benefit is hidden at any breakpoint.
 4. Check the plan's acceptance criteria.
 5. If implementation changes a decision, update `plan.md` and this file together and increment the shared Revision.
+
+Revision 1.3 supersedes earlier motion guidance. Stagger the media crops on desktop. Reveal each image independently on phones. Leave text and card positions fixed. Check mobile, tablet, desktop and immediate final states with reduced motion.
