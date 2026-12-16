@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.31.1 — 2026-12-16
+
+### Sections
+- FAQ links to site paths open in the current tab. External links retain their existing behavior.
+
 ## v1.31.0 — 2026-12-16
 
 ### Sections
