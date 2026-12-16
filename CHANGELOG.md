@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.30.0 — 2026-12-16
+
+### Sections
+- Add `how-we-can-help` with a title and at least two chapters. Each chapter needs an id, title, description and media. Phones and tablets use a swipeable list. Desktop readers can follow the changing artwork or select a chapter.
+- `statement-reveal` accepts an optional eyebrow. Short headlines balance across lines.
+- Landing pages share space between adjacent parchment blocks. Hero entrances, navigation underlines, screenshot handoffs, grid images, founder photos, pricing and FAQ disclosures respond to motion preferences. The split hero pauses out of view.
+- Desktop walkthroughs show continuous progress. On smaller screens the unframed media stage fits the image up to 420px. Provide width and height to reserve space.
+- Desktop FAQs keep the introduction visible. Legal and missing-page banners gain subtle scroll depth in supporting browsers.
+
+### Tokens
+- Existing token values are unchanged. The reset includes parchment transition styles. Sites with a custom reset can import `just-sections/styles/navigation.css`. Opt in to document navigation in the page head as described in the README.
+
+### Internal
+- Responsive subscriptions retain server-safe layouts. The footer initializes the year once per mount. New preview pages and the gallery favicon stay outside the package.
+
 ## v1.29.0 — 2026-12-16
 
 ### Sections
