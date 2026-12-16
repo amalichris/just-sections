@@ -1,7 +1,7 @@
 # Benefits showcase plan
 
 - **Section ID:** `benefits-showcase`
-- **Revision:** `0.9`
+- **Revision:** `0.10`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page breadth section; `mediaBackdrop` variant per card. First expected consumer is JustConvert
 
@@ -269,3 +269,5 @@ pinning. Only overflowing native rails get a named keyboard stop. Reset horizont
 scroll when switching into pinned mode. Check both ends at 1024px and 1440px.
 
 Revision 0.9 supersedes earlier motion guidance. Use the pinned rail progress to shift depth inside each frame. On native rails use an inline view timeline where available. Keep captions still. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 0.10 — Subscribe to viewport and motion changes with the shared media query hook. Preserve the server rail.

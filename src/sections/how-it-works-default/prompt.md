@@ -1,7 +1,7 @@
 # Default how-it-works implementation prompt
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.16`
+- **Revision:** `1.17`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -47,3 +47,5 @@ Build the configurable process section described in `plan.md`.
 Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the viewport centre through each marker, retaining the static active segment for reduced motion. Dissolve imagery over the outgoing layer and ease backdrop changes. Preserve the tap accordion. Check mobile, tablet, desktop and immediate final states with reduced motion.
 
 Revision 1.16 — Balance the section title. Fit mobile and tablet media to intrinsic proportions, including the 44px inset up to 420px total. Retain the screenshot alignment and provide intrinsic dimensions in page config to reserve space. Check phone, tablet and desktop layouts.
+
+Revision 1.17 — Subscribe to the desktop breakpoint with the shared media query hook. Preserve the server accordion.

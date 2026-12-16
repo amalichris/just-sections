@@ -1,7 +1,7 @@
 # Default legal footer implementation prompt
 
 - **Section ID:** `footer-default`
-- **Revision:** `0.5`
+- **Revision:** `0.6`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -26,3 +26,5 @@ Build the configurable legal footer in `plan.md`.
 2. Inspect the preview route at desktop and mobile widths.
 3. Verify layout, targets, focus, press feedback, and reduced motion.
 4. Update this file and `plan.md` together, incrementing Revision if implementation changes a decision.
+
+Revision 0.6 — Initialize the copyright year once per mounted footer, independent of rerenders.

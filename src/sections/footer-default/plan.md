@@ -1,7 +1,7 @@
 # Default legal footer plan
 
 - **Section ID:** `footer-default`
-- **Revision:** `0.5`
+- **Revision:** `0.6`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page legal footer
 
@@ -63,3 +63,5 @@ Use semantic `footer` and a named legal `nav`. All links retain 44px minimum tar
 ## Implementation notes
 
 Preview fragment URLs are non-production placeholders. Consuming pages supply real legal destinations.
+
+Revision 0.6 — Initialize the copyright year once per mounted footer, independent of rerenders.

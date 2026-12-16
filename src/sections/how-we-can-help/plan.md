@@ -1,7 +1,7 @@
 # How we can help
 
 - **Section ID:** `how-we-can-help`
-- **Revision:** `1.0`
+- **Revision:** `1.1`
 - **Status:** Implemented
 
 Help a visitor choose the relevant service. Studio's Capabilities and ChapterStack
@@ -22,3 +22,5 @@ and synchronize a sticky image at the reading line. Keep each alt with its chapt
 Short desktops and reduced motion use inline images. Disable fades and snapping
 with reduced motion. Check all five gallery widths, reverse travel, keyboard focus,
 invalid content and no document overflow.
+
+Revision 1.1 — Retain the rule above tags. No rule separates successive desktop chapters.

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import requireProps from '../requireProps'
 import './FooterDefault.css'
 
@@ -23,7 +24,7 @@ export default function FooterDefault({
   surface = 'parchment',
   id,
 }) {
-  const year = new Date().getFullYear()
+  const [year] = useState(() => new Date().getFullYear())
 
   if (requireProps('FooterDefault', { productName })) return null
 

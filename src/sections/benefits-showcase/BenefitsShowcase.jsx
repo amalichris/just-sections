@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import useMediaQuery from '../useMediaQuery'
 import requireProps from '../requireProps'
 import './BenefitsShowcase.css'
 
@@ -69,32 +70,6 @@ function hasValidItems(items) {
     ids.add(item.id)
     return true
   })
-}
-
-/**
- * Tracks a media query after mount.
- *
- * The viewport does not exist during SSR, so every query starts `false` and the
- * section renders its server-safe expression — the plain scroll rail — until
- * hydration selects the real mode.
- */
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(false)
-
-  useEffect(() => {
-    const list = window.matchMedia(query)
-
-    function handleChange(event) {
-      setMatches(event.matches)
-    }
-
-    setMatches(list.matches)
-    list.addEventListener('change', handleChange)
-
-    return () => list.removeEventListener('change', handleChange)
-  }, [query])
-
-  return matches
 }
 
 /**

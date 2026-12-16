@@ -80,6 +80,5 @@
   .help nav a:active { transform: scale(.96); }
   .help .help__list { grid-column: 1; grid-row: 1; gap: 0; }
   .help__list > li { display: grid; grid-template-columns: 1fr; min-height: max(72vh, min(44vw, 60vh, 528px) + 60px); padding-block: 48px; scroll-margin-top: 14vh; position: relative; }
-  .help__list > li + li { border-top: 1px solid var(--just-color-ring-warm); }
   .help__list > li > img { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 }

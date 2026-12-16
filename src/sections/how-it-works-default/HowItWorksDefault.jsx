@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
+import useMediaQuery from '../useMediaQuery'
 import requireProps from '../requireProps'
 import './HowItWorksDefault.css'
 
@@ -87,34 +88,6 @@ function renderTitle(title) {
 }
 
 /**
- * Desktop and mobile are two different reading contexts here, not one layout at
- * two widths: a pinned section fights touch and stutters at erratic phone
- * scroll speeds, so below 1024px the same steps become tap-driven disclosure.
- * The breakpoint picks the structure rather than restyling one, so neither
- * viewport ships the other's markup, duplicate headings, or duplicate images.
- */
-function useIsDesktop() {
-  // The viewport does not exist during SSR. Start with the server-safe accordion
-  // expression, then select the desktop composition after hydration.
-  const [isDesktop, setIsDesktop] = useState(false)
-
-  useEffect(() => {
-    const query = window.matchMedia(DESKTOP_QUERY)
-
-    function handleChange(event) {
-      setIsDesktop(event.matches)
-    }
-
-    setIsDesktop(query.matches)
-    query.addEventListener('change', handleChange)
-
-    return () => query.removeEventListener('change', handleChange)
-  }, [])
-
-  return isDesktop
-}
-
-/**
  * @import { Cta, Media } from '../types'
  *
  * @param {object} props
@@ -142,7 +115,7 @@ export default function HowItWorksDefault({
   const ctaIsValid = hasValidCta(cta)
   const stepNumberStyleIsValid = hasValidStepNumberStyle(stepNumberStyle)
   const hasStepNumbers = stepNumberStyle === 'visible'
-  const isDesktop = useIsDesktop()
+  const isDesktop = useMediaQuery(DESKTOP_QUERY)
   const firstStepId = stepsAreValid ? steps[0].id : null
   const [activeStepId, setActiveStepId] = useState(firstStepId)
   const [openStepId, setOpenStepId] = useState(firstStepId)
