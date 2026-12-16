@@ -60,6 +60,7 @@
 }
 
 .header-default__links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -71,16 +72,34 @@
   transition: opacity 200ms ease-out;
 }
 
-.header-default__links a:hover {
+.header-default__links a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(var(--header-link-line, 0));
+  transform-origin: var(--header-link-origin, right);
+  transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.header-default__links a:is([aria-current='location'], :focus-visible) {
+  --header-link-line: 1;
+  --header-link-origin: left;
   opacity: 1;
 }
 
-/* The section in view: full strength and an underline, no layout shift. */
-.header-default__links a[aria-current='location'] {
-  opacity: 1;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+.header-default__links a:is([aria-current='location'], :focus-visible)::after {
+  height: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-default__links a:hover {
+    --header-link-line: 1;
+    --header-link-origin: left;
+    opacity: 1;
+  }
 }
 
 .header-default__cta {
@@ -282,6 +301,7 @@
   .header-default__nav,
   .header-default::before,
   .header-default__links a,
+  .header-default__links a::after,
   .header-default__cta {
     transition: none;
   }

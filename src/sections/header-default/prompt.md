@@ -1,7 +1,7 @@
 # Default header implementation prompt
 
 - **Section ID:** `header-default`
-- **Revision:** `0.15`
+- **Revision:** `0.16`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -42,3 +42,8 @@ Build the fixed landing header described in `plan.md`.
 4. Update this file and `plan.md` together, incrementing Revision if implementation changes a decision.
 
 Revision 0.15: track the current section on scroll (rAF-throttled, passive) and mark its link with `aria-current="location"`; style it at full opacity with a 2px underline. No prop change.
+
+Revision 0.16 — Keep the current link underlined during previews. Draw a 2px line
+on keyboard focus and a finer 1px preview on hover, retracting toward the
+right over 400ms. Keep focus rings and aria-current independent of hover. Check
+reverse scroll, touch, reduced motion and unchanged mobile navigation.
