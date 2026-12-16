@@ -1,7 +1,7 @@
 # Default FAQ plan
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.4`
+- **Revision:** `1.5`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page FAQ; initial JustEjari preview fixture
 
@@ -26,7 +26,7 @@ The approved Marketing FAQ extension defines a flat parchment treatment by defau
 **Required.** Missing either of these renders nothing and reports the omission in development.
 
 - `title`: section heading string.
-- `items`: array of one or more unique `{ id, question, answer }` objects. An empty array counts as missing. Newline characters in `answer` render as line breaks; a blank line creates a visible gap within the answer. Markdown-style links with root-relative, HTTPS, or `mailto:` destinations render as anchors that open in a new tab.
+- `items`: array of one or more unique `{ id, question, answer }` objects. An empty array counts as missing. Newline characters in `answer` render as line breaks; a blank line creates a visible gap within the answer. Markdown-style links with root-relative, HTTPS, or `mailto:` destinations render as anchors.
 
 **Optional.** Absence of the value is the only signal; there is no `show`-style boolean.
 
@@ -45,7 +45,7 @@ so the content contract stays JSON-like.
   `{ sectionId, interaction: 'item_opened', itemId }`; closing an item and initial render emit
   nothing. The payload contains stable identifiers only, never question or answer copy.
 
-The 12px space above the title belongs to the eyebrow-to-title pair, so omitting the eyebrow leaves no residual margin. The component owns the current open item; it exposes no variants, initial-open state, CTA, search, categories, image, or rich-answer content. Answers remain plain strings; newline characters and the documented Markdown-style links are the only supported formatting. Answer links open in a new tab.
+The 12px space above the title belongs to the eyebrow-to-title pair, so omitting the eyebrow leaves no residual margin. The component owns the current open item; it exposes no variants, initial-open state, CTA, search, categories, image, or rich-answer content. Answers remain plain strings; newline characters and the documented Markdown-style links are the only supported formatting. Root-relative destinations stay in the same tab.
 
 ## Behavior and responsive design
 
@@ -65,7 +65,7 @@ Use a labelled `section` and `h2`, then an `h3` and native button for every ques
 - [x] Uses documented question/answer type, colors, dividers, focus, press, motion, and reduced-motion behavior.
 - [x] Left-aligns the one-column introduction on the accordion's left edge while keeping its 624px accordion content left-aligned and constrained.
 - [x] Uses the two-column layout at desktop widths, with left-aligned intro text and a 624px maximum accordion column.
-- [x] Preserves configured newline characters as plain-text answer line breaks and renders safe new-tab Markdown-style answer links without adding general rich-answer formatting.
+- [x] Preserves configured newline characters as plain-text answer line breaks and renders safe Markdown-style answer links without adding general rich-answer formatting.
 - [x] Optionally reports item opens through `ProductPage` using stable section and item identifiers, without putting runtime callbacks in page config or exposing FAQ copy.
 - [x] `prompt.md` has the same Section ID and Revision as this plan.
 
@@ -87,3 +87,7 @@ keyboard focus, header clearance and release at the last divider.
 Revision 1.3 supersedes earlier motion guidance. Add fine-pointer icon feedback and a short answer rise synchronized with the disclosure. Keep the existing focus and button semantics. Check mobile, tablet, desktop and immediate final states with reduced motion.
 
 Revision 1.4 — Keep the answer mounted and inert while collapsed. Tab skips closed links and reaches open links. Retain the labelled region, native trigger and disclosure motion. Underline answer links in body text colour.
+
+Revision 1.5 — Use normal same-tab anchors for site paths. Keep the existing new-tab
+and noreferrer behavior for external destinations. Verify native Back navigation,
+modifier clicks and the collapsed panel keyboard behavior.

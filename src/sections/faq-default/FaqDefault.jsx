@@ -11,11 +11,17 @@ function renderAnswer(answer) {
 
   for (const match of answer.matchAll(ANSWER_LINK_PATTERN)) {
     const [source, label, href] = match
+    const internal = /^\/(?![/\\])/.test(href)
     const start = match.index ?? 0
 
     if (start > lastIndex) content.push(answer.slice(lastIndex, start))
     content.push(
-      <a key={`answer-link-${start}`} href={href} target="_blank" rel="noreferrer">
+      <a
+        key={`answer-link-${start}`}
+        href={href}
+        target={internal ? undefined : '_blank'}
+        rel={internal ? undefined : 'noreferrer'}
+      >
         {label}
       </a>,
     )

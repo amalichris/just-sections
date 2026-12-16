@@ -1,7 +1,7 @@
 # Default FAQ implementation prompt
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.4`
+- **Revision:** `1.5`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -18,7 +18,7 @@ Build the configurable FAQ section described in `plan.md`.
 - Require title and a non-empty item list; keep open-item state internal.
 - Treat eyebrow and subtitle as optional and render each only when supplied. Declare the spacing above the title on the eyebrow-to-title pair so an omitted eyebrow leaves no residual margin.
 - Use the approved Marketing FAQ pattern: flat configurable parchment/ivory surface (default parchment), typography, divider, Lucide Plus, native semantic controls, and motion behavior. Left-align the one-column introduction and constrain both it and the left-aligned accordion to 624px so they share a left edge (revision 1.0); the desktop split keeps the left-aligned introduction.
-- Preserve newline characters in answer strings as visible line breaks. Render only Markdown-style links with root-relative, HTTPS, or `mailto:` destinations, opening them in new tabs; keep answers otherwise plain text and do not add general rich-answer formatting.
+- Preserve newline characters in answer strings as visible line breaks. Render only Markdown-style links with root-relative, HTTPS, or `mailto:` destinations, opening root-relative links in the current tab; keep answers otherwise plain text and do not add general rich-answer formatting.
 - Accept the optional runtime `onInteraction` hook passed through `ProductPage`. Emit `{ sectionId, interaction: 'item_opened', itemId }` only when a closed item opens; do not emit on initial render or close, and do not include question or answer copy. Keep this callback out of page config.
 - Do not add a CTA, search, categories, assets, rich-answer formatting, variants, or dependencies.
 - Add only non-production sample content to the JustEjari preview for responsive visual verification.
@@ -44,3 +44,7 @@ keyboard focus, header clearance and release at the last divider.
 Revision 1.3 supersedes earlier motion guidance. Add fine-pointer icon feedback and a short answer rise synchronized with the disclosure. Keep the existing focus and button semantics. Check mobile, tablet, desktop and immediate final states with reduced motion.
 
 Revision 1.4 — Keep the answer mounted and inert while collapsed. Tab skips closed links and reaches open links. Retain the labelled region, native trigger and disclosure motion. Underline answer links in body text colour.
+
+Revision 1.5 — Use normal same-tab anchors for site paths. Keep the existing new-tab
+and noreferrer behavior for external destinations. Verify native Back navigation,
+modifier clicks and the collapsed panel keyboard behavior.
