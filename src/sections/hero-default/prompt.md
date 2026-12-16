@@ -1,7 +1,7 @@
 # Default hero implementation prompt
 
 - **Section ID:** `hero-default`
-- **Revision:** `1.11`
+- **Revision:** `1.12`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -57,3 +57,5 @@ fallback, legal routes unaffected, and unchanged default fixtures. No custom scr
 Add the optional `editorial` layout for a painted banner. Reuse PaintedBanner and its fade. Set the headline at display scale (`clamp(3.5rem, 12vw, 10rem)`, line-height 0.9, at most 11ch per line): it is the only thing in the hero. With a painting the hero fills exactly one screen (`100svh`): the painting takes the height the title leaves (240px minimum) and the left-aligned title rises into its fade at the bottom, so the whole statement is visible on arrival. On tall phones this matches the legal-title height; on short wide screens the title sits higher than the legal title, because the legal geometry would push a display-size title below the fold. Existing layouts keep their sizing and behavior.
 
 Revision 1.11 supersedes earlier motion guidance. Reveal painted imagery with shallow scroll depth and stagger explicit headline lines, then supporting copy. Preserve the glass layout. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 1.12 — Balance the cover description and editorial heading. Keep explicit line breaks. Overlap the painting fade by one pixel to avoid a compositing seam. Check phone, tablet and desktop layouts.

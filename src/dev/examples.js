@@ -93,7 +93,7 @@ const featured = {
       ['places', 'Choose your cities', 'Add the places where your team works.', duoWorldClock],
       ['pick', 'Pick a time', 'Choose the date and time in your city.', duoSetTime],
       ['compare', 'Check the local times', 'See when the meeting falls for everyone.', duoTimeResults],
-    ].map(([id, title, description, src]) => ({ id, title, description, media: { src, alt: title }, mediaBackdrop: 'sky' })),
+    ].map(([id, title, description, src]) => ({ id, title, description, media: { src, alt: title, width: 1280, height: 901 }, mediaBackdrop: 'sky' })),
   },
   'value-summary': {
     title: 'A world of numbers.',

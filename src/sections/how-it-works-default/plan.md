@@ -1,7 +1,7 @@
 # Default how-it-works plan
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.15`
+- **Revision:** `1.16`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page process section; first consumer is the JustEjari page
 
@@ -114,7 +114,7 @@ The control is the approved Marketing FAQ accordion trigger treatment minus the 
 
 ### < 1024px — accordion
 
-The intro centres within a 624px measure. Steps become an accordion: full-width flat trigger rows carrying the optional step number and title, a 72px minimum row with a 44px icon hit area, and the description plus media revealed in the panel beneath. Step 1 is open on first render; opening a step closes the previously open one; activating the open step closes it. Mobile and tablet media uses a 420px-tall stage without an outer frame or ring, with a single 24px radius (Marketing Landing Card Radius); its screenshot is contained within 16px side and 44px top backdrop space, centred horizontally and aligned to the bottom. Media uses `loading="lazy"` and reserves its space before expansion, so opening a step does not shove the page.
+The intro centres within a 624px measure. Steps become an accordion: full-width flat trigger rows carrying the optional step number and title, a 72px minimum row with a 44px icon hit area, and the description plus media revealed in the panel beneath. Step 1 is open on first render; opening a step closes the previously open one; activating the open step closes it. Mobile and tablet media uses a stage up to 420px tall without an outer frame or ring, with a single 24px radius (Marketing Landing Card Radius); its screenshot is contained within 16px side and 44px top backdrop space, centred horizontally and aligned to the bottom. Media uses `loading="lazy"` and reserves its space before expansion, so opening a step does not shove the page.
 
 The optional CTA sits after the last step: intrinsic Sienna Brand Pill, left-aligned under the step column at ≥1024px, centred below 1024px.
 
@@ -213,3 +213,5 @@ The desktop `IntersectionObserver` uses a `-45% 0px -45% 0px` `rootMargin`, so t
 Step screens are page-owned: this library ships no imagery. `fixtures.js` uses generated placeholders from `src/sections/fixtureMedia.js`; step copy in the fixture is preview copy.
 
 Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the viewport centre through each marker, retaining the static active segment for reduced motion. Dissolve imagery over the outgoing layer and ease backdrop changes. Preserve the tap accordion. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 1.16 — Balance the section title. Fit mobile and tablet media to intrinsic proportions, including the 44px inset up to 420px total. Retain the screenshot alignment and provide intrinsic dimensions in page config to reserve space. Check phone, tablet and desktop layouts.

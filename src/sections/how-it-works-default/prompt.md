@@ -1,7 +1,7 @@
 # Default how-it-works implementation prompt
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.15`
+- **Revision:** `1.16`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -31,7 +31,7 @@ Build the configurable process section described in `plan.md`.
 - Keep the mobile accordion trigger styles on the `__trigger` class rather than a `.step button` selector, so the desktop control does not inherit them.
 - Do not add `scroll-snap`, wheel/keyboard interception, or anything else that takes scroll position from the reader.
 - Render all step images stacked in the frame and explicitly size them to the frame's 24px inset, cross-fading opacity with only the current image visible and the rest `aria-hidden`. Keep the visible-state selector strong enough to override the base hidden state. Keep the media change working under `prefers-reduced-motion`; remove only the transition and the rise.
-- Mobile: single-open accordion with step 1 open on first render, using the FAQ's row, `Plus`, focus, press, and transition treatment. Keep open-step state internal. Render media in a fixed 420px stage with the same single 24px radius and no outer ring or padding. Use 16px horizontal and 44px top backdrop space, horizontally centred screenshot, and bottom alignment by default with optional per-step top alignment that preserves screenshot size while leaving backdrop to the left, right, and below.
+- Mobile: single-open accordion with step 1 open on first render, using the FAQ's row, `Plus`, focus, press, and transition treatment. Keep open-step state internal. Render media in a stage up to 420px tall with the same single 24px radius and no outer ring or padding. Use 16px horizontal and 44px top backdrop space, horizontally centred screenshot, and bottom alignment by default with optional per-step top alignment that preserves screenshot size while leaving backdrop to the left, right, and below.
 - Do not add tabs, a variant enum, autoplay, a progress scrubber, page-level fixed CTAs, or dependencies.
 - Register the section in `src/sections/registry.js` and cover it in `fixtures.js`, keeping the header nav `targetId` in sync with any page that composes it under id `how-it-works`.
 - Supply non-production preview copy and placeholder media only for visual verification. This library ships no imagery: fixtures use `src/sections/fixtureMedia.js`, and a consuming page supplies real assets from its own department.
@@ -45,3 +45,5 @@ Build the configurable process section described in `plan.md`.
 5. If implementation changes a decision, update `plan.md` and this file together and increment the shared Revision.
 
 Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the viewport centre through each marker, retaining the static active segment for reduced motion. Dissolve imagery over the outgoing layer and ease backdrop changes. Preserve the tap accordion. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 1.16 — Balance the section title. Fit mobile and tablet media to intrinsic proportions, including the 44px inset up to 420px total. Retain the screenshot alignment and provide intrinsic dimensions in page config to reserve space. Check phone, tablet and desktop layouts.
