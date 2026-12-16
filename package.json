@@ -22,6 +22,7 @@
     ".": "./src/index.js",
     "./registry": "./src/sections/registry.js",
     "./styles/tokens.css": "./src/styles/tokens.css",
+    "./styles/navigation.css": "./src/styles/navigation.css",
     "./styles/reset.css": "./src/styles/reset.css",
     "./styles/fonts.css": "./src/styles/fonts.css",
     "./package.json": "./package.json"

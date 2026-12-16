@@ -1,0 +1,19 @@
+/* Same-origin document navigation. The host retains its normal link and history behavior. */
+@media (prefers-reduced-motion: no-preference) {
+  :root::view-transition {
+    background: var(--just-color-parchment);
+  }
+  :root::view-transition-old(root) {
+    animation: just-page-out 200ms ease-out both;
+  }
+  :root::view-transition-new(root) {
+    animation: just-page-in 240ms ease-out both;
+  }
+}
+
+@keyframes just-page-out {
+  to { opacity: 0; }
+}
+@keyframes just-page-in {
+  from { opacity: 0; }
+}

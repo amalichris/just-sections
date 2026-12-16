@@ -9,6 +9,8 @@
  * Requires `tokens.css` to be imported first.
  */
 
+@import './navigation.css';
+
 *,
 *::before,
 *::after {

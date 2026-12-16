@@ -141,6 +141,22 @@ docs/
 A host embedding a single section imports `tokens.css` only — `reset.css` would fight its own
 global styles.
 
+For a short parchment crossfade on same-origin document navigation, include the
+following rule in the head of both pages before scripts.
+
+```html
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+</style>
+```
+
+The reset includes the transition styling. Sites with their own reset can import
+`just-sections/styles/navigation.css` alongside tokens on both documents. This
+stylesheet applies to the whole document. Client-side router updates, unsupported
+browsers and reduced motion retain normal navigation.
+
 ## Design authority
 
 `~/Programming/just-design-system` is the family-level source of truth: `foundations.md` for
