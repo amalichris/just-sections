@@ -79,6 +79,12 @@ artwork in `src/dev/`. Each section has one named default. Only distinct layouts
 get extra examples. Optional eyebrows start unchecked in the content editor. The QA view at `/gallery?qa=1` uses each dossier's original
 fixtures, including edge cases and inputs expected to render nothing.
 
+The gallery also links to full-page previews at `/demo/justejari` (cover),
+`/demo/justconvert` (split) and `/demo/404`. Both footers link to sample Terms
+and Privacy documents. These dev-only compositions use `ProductPage` and cover
+every registered section except the move-in calculator. Edit `src/dev/demoPages.js`
+to change the sequence. Unknown demo paths lead to the 404 preview.
+
 Open a section to select an example, edit content, toggle optional fields or replace
 images. Compare shows the current draft beside an unchanged example. Press `F` for
 a full-window preview, `Escape` to exit and `R` to replay when the page has focus.

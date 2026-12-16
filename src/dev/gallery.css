@@ -82,6 +82,7 @@
 .rail a[aria-current] { color: var(--ink); background: white; box-shadow: 0 0 0 1px var(--border); }
 .rail .groups { margin-top: 21px; padding-top: 24px; border-top: 1px solid var(--border); }
 .groups p { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin: 0 12px 10px; }
+.demos a svg:last-child { margin-left: auto; width: 15px; }
 .groups button span { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
 
 .collection { padding: clamp(24px, 3.4vw, 64px); max-width: 1900px; width: 100%; margin: 0 auto; }
@@ -207,6 +208,8 @@
   .readout { gap: 4px; }
 }
 @media (max-width: 550px) {
+  .rail .demos a { flex: 1; justify-content: center; padding-inline: 8px; gap: 6px; }
+  .demos a svg:last-child { display: none; }
   .bar .switch { width: 100%; }
   .bar .switch button { flex: 1; }
   .bar .switch svg, .searchbox kbd { display: none; }

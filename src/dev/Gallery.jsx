@@ -90,6 +90,12 @@ export function GalleryIndex() {
           <Link to="/gallery" aria-current={!qa ? 'page' : undefined}><Columns2 /> Portfolio</Link>
           <Link to="/gallery?qa=1" aria-current={qa ? 'page' : undefined}><FlaskConical /> QA fixtures</Link>
         </nav>
+        <nav aria-label="Demo pages" className="groups demos">
+          <p>Demo pages</p>
+          <Link to="/demo/justejari"><PanelsTopLeft />JustEjari<ArrowUpRight /></Link>
+          <Link to="/demo/justconvert"><Columns2 />JustConvert<ArrowUpRight /></Link>
+          <Link to="/demo/404"><CircleHelp />404<ArrowUpRight /></Link>
+        </nav>
         <nav aria-label="Categories" className="groups">
           <p>Categories</p>
           {Object.entries(categories).map(([name, Icon]) => (
