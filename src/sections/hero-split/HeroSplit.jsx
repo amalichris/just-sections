@@ -25,10 +25,12 @@ function Story({ id, wordmark, accent, painting, description, lines, note, actio
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [hovering, setHovering] = useState(false)
+  const [inView, setInView] = useState(true)
+  const [choosing, setChoosing] = useState(false)
   const [reduced, setReduced] = useState(false)
   const resting = index === screens.length
   const current = screens[resting ? index - 1 : index]
-  const playing = !paused && !hovering && !reduced && screens.length > 1
+  const playing = inView && !choosing && !paused && !hovering && !reduced && screens.length > 1
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -36,6 +38,22 @@ function Story({ id, wordmark, accent, painting, description, lines, note, actio
     update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    let visible = true
+    const sync = () => setInView(visible && !document.hidden)
+    const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer?.observe(section.current)
+    document.addEventListener('visibilitychange', sync)
+    sync()
+    return () => {
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+    }
   }, [])
 
   useEffect(() => {
@@ -66,6 +84,8 @@ function Story({ id, wordmark, accent, painting, description, lines, note, actio
       <button key={line.id} type="button" aria-pressed={active}
         className={`split-hero__line split-hero__word${active || resting || reduced ? '' : ' split-hero__line--dim'}`}
         onClick={select}
+        onFocus={event => setChoosing(event.currentTarget.matches(':focus-visible'))}
+        onBlur={() => setChoosing(false)}
         onPointerEnter={event => {
           if (event.pointerType !== 'mouse') return
           setHovering(true)

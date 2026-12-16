@@ -1,5 +1,10 @@
 .product-page {
+  --page-join: 48px;
   background: var(--just-color-parchment);
+}
+
+@media (min-width: 768px) {
+  .product-page { --page-join: 64px; }
 }
 
 /* Opaque section surfaces cover the optional sticky hero without changing scroll. */
@@ -9,6 +14,39 @@
 }
 
 /* The split hero supplies its own wordmark until the header takes over. */
-.product-page:has(> main > .split-hero:first-child) > .header-default:not(.header-default--static, .header-default--scrolled) {
+.product-page:has(> main > .split-hero:first-child) > .header-default:not(.header-default--static, .header-default--scrolled, :focus-within) {
   visibility: hidden;
+  opacity: 0;
+}
+
+.product-page > .header-default:is(.header-default--scrolled, :focus-within) + main > .split-hero:first-child .split-hero__wordmark {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-page:has(> main > .split-hero:first-child) > .header-default:not(.header-default--static) {
+    transition: opacity 200ms ease-out, visibility 200ms, padding 200ms cubic-bezier(.32,.72,0,1);
+  }
+  .product-page .split-hero__wordmark { transition: opacity 200ms ease-out; }
+}
+
+/* Two contiguous parchment blocks share one section's worth of whitespace.
+   Exclude full-screen, mixed-surface and pinned layouts. */
+:is(
+  .benefits-default, .benefits-carousel, .benefits-list:not(.benefits-list--panels),
+  .help, .how-it-works-list, .value-summary, .story-default, .faq-default--parchment,
+  .how-it-works-default, .benefits-showcase
+) {
+  .product-page > main > &:has(+ &) { padding-block-end: var(--page-join); }
+  .product-page > main > & + & {
+    padding-block-start: var(--page-join);
+    scroll-margin-top: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-page > main > .how-it-works-default:has(.how-it-works-default__pinned),
+  .product-page > main > .benefits-showcase:has(.benefits-showcase__pinned--active) {
+    --page-join: 0px;
+  }
 }

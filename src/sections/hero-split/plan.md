@@ -1,7 +1,7 @@
 # Split demonstration hero
 
 - **Section ID:** `hero-split`
-- **Revision:** `1.1`
+- **Revision:** `1.2`
 
 ## Conversion goal
 
@@ -32,3 +32,5 @@ cycling and spatial feedback immediately. Verify unique heading references, 44px
 screen reader description, invalid fixture and no overflow.
 
 Revision 1.1 supersedes earlier motion guidance. Bring the device and headline words in sequence. Crossfade outgoing and incoming screens without an empty frame. Preserve pause and manual selection. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 1.2 — Suspend automatic playback while offscreen, hidden or navigating headline words by keyboard. Respect manual pause across re-entry. Fade the wordmark into the fixed navigation on scroll. Keep pointer and touch controls available. Check phone, tablet and desktop layouts.

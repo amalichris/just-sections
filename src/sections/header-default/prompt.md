@@ -1,7 +1,7 @@
 # Default header implementation prompt
 
 - **Section ID:** `header-default`
-- **Revision:** `0.16`
+- **Revision:** `0.17`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -47,3 +47,5 @@ Revision 0.16 — Keep the current link underlined during previews. Draw a 2px l
 on keyboard focus and a finer 1px preview on hover, retracting toward the
 right over 400ms. Keep focus rings and aria-current independent of hover. Check
 reverse scroll, touch, reduced motion and unchanged mobile navigation.
+
+Revision 0.17 — On split pages crossfade the hero wordmark into the fixed header at the existing threshold. Keep the header accessible while it contains focus. No motion under reduced motion. Reserve a 12px mobile column gap and use 16px side padding on text CTAs below 360px for 320px reflow. Check phone, tablet and desktop layouts.
