@@ -36,6 +36,7 @@ const ejari = [
   header('JustEjari', navigation, { label: 'View pricing', href: '#pricing' }),
   section('hero-default', 'top', { cta: walkthrough }),
   section('benefits-default', 'features'),
+  section('how-we-can-help', 'help'),
   section('how-it-works-list', 'how-it-works', {
     title: 'Start with the lease.',
     subtitle: 'Gather the details before you sit down to sign.',
@@ -63,7 +64,12 @@ const convert = [
   header('JustConvert', navigation, walkthrough),
   section('hero-split', 'top'),
   section('benefits-carousel', 'features'),
-  section('statement-reveal', 'statement'),
+  section('statement-reveal', 'statement', {
+    phrases: [
+      { id: 'opening', text: 'When you land in a new country,' },
+      { id: 'closing', text: 'the numbers should already make sense.', accent: true },
+    ],
+  }),
   section('benefits-showcase', 'trip'),
   section('how-it-works-default', 'how-it-works'),
   section('value-summary', 'numbers'),

@@ -3,6 +3,7 @@ export default [
     id: 'default',
     label: 'Statement with emphasis',
     props: {
+      eyebrow: 'Part of your team',
       phrases: [
         { id: 'opening', text: 'Work brings people together.' },
         { id: 'emphasis', text: 'Give them one place to collaborate', accent: true },

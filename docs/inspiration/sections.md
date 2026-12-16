@@ -210,3 +210,10 @@ Deep Charcoal (`#1A1A1A`), `rounded-t-[4rem]` — continues the global oversized
 Source folder: [claude-startups](claude-startups/source.md); live source: https://claude.com/programs/startups.
 
 `benefits-list` extracts the text-led divider rows under “For founders on the frontier”; `value-summary` extracts the prominent static offer values. Both translate structure through the Just system, without Claude’s typography, assets, copy or reveals.
+
+## Service chapters and team statement
+
+[AmaliStudio](https://studio.amalilabs.com) — see the local Studio source in
+`../amalilabs/studio/src/components/` (Capabilities, Chrome's ChapterStack and Statement).
+Use the chapter index, paired copy and imagery, and the short label over a reading reveal.
+For Just, keep native scrolling and use the existing statement component.

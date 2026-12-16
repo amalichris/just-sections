@@ -7,9 +7,19 @@
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: center;
+  align-content: center;
+  row-gap: 16px;
   min-block-size: 100svh;
   padding: 104px clamp(20px, 4.444vw, 64px) 56px;
+}
+
+.statement-reveal__eyebrow {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  font: 500 12px/1.6 var(--just-font-body);
+  text-transform: uppercase;
+  color: var(--just-color-sienna);
+  overflow-wrap: anywhere;
 }
 
 .statement-reveal h2 {
@@ -18,7 +28,7 @@
   font: 500 clamp(1.875rem, 5.35vw, 5.25rem)/1.06 var(--just-font-heading);
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Fitted by script: whole words only, so an overflowing word shows up in the

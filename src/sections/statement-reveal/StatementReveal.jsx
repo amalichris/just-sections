@@ -11,9 +11,9 @@ function validPhrases(phrases) {
 
 /**
  * Full-screen editorial statement, revealed word by word as it scrolls past.
- * @param {{ id?: string, phrases: { id: string, text: string, accent?: boolean }[] }} props
+ * @param {{ id?: string, eyebrow?: string, phrases: { id: string, text: string, accent?: boolean }[] }} props
  */
-export default function StatementReveal({ id = 'statement', phrases }) {
+export default function StatementReveal({ id = 'statement', eyebrow, phrases }) {
   const rootRef = useRef(null)
   const titleId = useId()
 
@@ -49,7 +49,8 @@ export default function StatementReveal({ id = 'statement', phrases }) {
       if (key === fittedFor || !width) return
       fittedFor = key
       const padding = parseFloat(getComputedStyle(stage).paddingTop) + parseFloat(getComputedStyle(stage).paddingBottom)
-      const available = (screen - padding) * 0.9
+      const label = stage.querySelector('.statement-reveal__eyebrow')
+      const available = (screen - padding - (label ? label.offsetHeight + 16 : 0)) * 0.9
       heading.style.fontSize = ''
       root.setAttribute('data-fit', '')
       let low = 24
@@ -113,7 +114,7 @@ export default function StatementReveal({ id = 'statement', phrases }) {
       heading.style.removeProperty('font-size')
       for (const word of words) word.removeAttribute('data-revealed')
     }
-  }, [phrases])
+  }, [phrases, eyebrow])
 
   if (requireProps('StatementReveal', {
     'phrases with nonblank text and unique ids': validPhrases(phrases) || undefined,
@@ -122,6 +123,7 @@ export default function StatementReveal({ id = 'statement', phrases }) {
   return (
     <section ref={rootRef} id={id} className="statement-reveal" aria-labelledby={titleId}>
       <div className="statement-reveal__stage">
+        {eyebrow && <p className="statement-reveal__eyebrow">{eyebrow}</p>}
         <h2 id={titleId}>
           {phrases.map(({ id: phraseId, text, accent }, index) => (
             <span key={phraseId} className={accent ? 'statement-reveal__phrase statement-reveal__phrase--accent' : 'statement-reveal__phrase'}>

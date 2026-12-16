@@ -1,7 +1,7 @@
 # Statement reveal implementation prompt
 
 - **Section ID:** `statement-reveal`
-- **Revision:** `0.6`
+- **Revision:** `0.7`
 - **Companion plan:** [plan.md](plan.md)
 
 Use the approved motion direction and existing design tokens. Register the section, render
@@ -21,3 +21,8 @@ A long word must never expand the grid while the binary search measures candidat
 Disable heading transitions so the reduced-motion reset cannot delay synchronous font measurements.
 Measure the viewport on initial layout and resize only. Check horizontal overflow at
 375, 430, 768, 1024 and 1440px in both directions, including reduced motion.
+
+Revision 0.7 — Studio's “Part of your team” uses this same reading reveal.
+Optional eyebrow text sits 16px above the heading, outside the reveal. Subtract
+its measured height and gap before fitting. Omit by default in the portfolio.
+Balance short headings to avoid a single trailing word. Check wrapped labels and the original unlabelled configuration at all widths.

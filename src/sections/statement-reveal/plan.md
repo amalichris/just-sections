@@ -1,7 +1,7 @@
 # Statement reveal plan
 
 - **Section ID:** `statement-reveal`
-- **Revision:** `0.6`
+- **Revision:** `0.7`
 - **Status:** Implemented
 - **Products / variants:** Product-agnostic landing section
 
@@ -15,12 +15,12 @@ The supplied image gives the direction for muted, revealed, and accent text. The
 and Sticky Card Stack entries in the inspiration index give a type-led statement and a
 native scroll cover. Use the parchment page surface, Outfit heading, stone-gray muted type (3.31:1), near-black
 revealed type, and sienna emphasis (revision 0.3; 0.1-0.2 were near-black with ivory and coral.
-Coral is 2.83:1 on parchment, under the 3:1 large-text floor, so the accent moved to sienna, 3.93:1). No media, ghosted duplicate text, or decorative labels.
+Coral is 2.83:1 on parchment, under the 3:1 large-text floor, so the accent moved to sienna, 3.93:1). No media or ghosted duplicate text.
 
 ## Public configuration
 
 `phrases` is a nonempty array of unique `{ id, text, accent? }` entries. Each phrase is
-rendered within a single heading, with a space between phrases. `id` defaults to `statement`.
+rendered within a single heading with an optional `eyebrow` above it, with a space between phrases. `id` defaults to `statement`.
 
 ## Behavior
 
@@ -42,3 +42,8 @@ A long word must never expand the grid while the binary search measures candidat
 Disable heading transitions so the reduced-motion reset cannot delay synchronous font measurements.
 Measure the viewport on initial layout and resize only. Check horizontal overflow at
 375, 430, 768, 1024 and 1440px in both directions, including reduced motion.
+
+Revision 0.7 — Studio's “Part of your team” uses this same reading reveal.
+Optional eyebrow text sits 16px above the heading, outside the reveal. Subtract
+its measured height and gap before fitting. Omit by default in the portfolio.
+Balance short headings to avoid a single trailing word. Check wrapped labels and the original unlabelled configuration at all widths.

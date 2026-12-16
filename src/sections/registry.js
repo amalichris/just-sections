@@ -9,6 +9,7 @@ import FooterDefault from './footer-default/FooterDefault'
 import HeaderDefault from './header-default/HeaderDefault'
 import HeroDefault from './hero-default/HeroDefault'
 import HeroSplit from './hero-split/HeroSplit'
+import HowWeCanHelp from './how-we-can-help/HowWeCanHelp'
 import HowItWorksDefault from './how-it-works-default/HowItWorksDefault'
 import HowItWorksList from './how-it-works-list/HowItWorksList'
 import MoveInCalculator from './move-in-calculator/MoveInCalculator'
@@ -49,6 +50,7 @@ const sectionRegistry = {
   'value-summary': ValueSummary,
   'benefits-showcase': BenefitsShowcase,
   'benefits-carousel': BenefitsCarousel,
+  'how-we-can-help': HowWeCanHelp,
   'how-it-works-default': HowItWorksDefault,
   'how-it-works-list': HowItWorksList,
   'statement-reveal': StatementReveal,

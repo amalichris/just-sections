@@ -109,8 +109,8 @@ const featured = {
   },
   'statement-reveal': {
     phrases: [
-      { id: 'opening', text: 'When you land in a new country,' },
-      { id: 'closing', text: 'the numbers should already make sense.', accent: true },
+      { id: 'opening', text: 'We spend a day with your team to see what slows you down.' },
+      { id: 'closing', text: 'Then we build the fix together.', accent: true },
     ],
   },
 }
@@ -126,6 +126,11 @@ function exampleProps(type, fixture) {
   if (props.cta?.badge) result.cta = { ...props.cta, badge: { src: badge, alt: 'Download on the App Store' } }
   if (props.signature) result.signature = { name: props.signature.name, role: props.signature.role }
   if (props.media) result.media = { src: terrace, alt: 'Keys and a notebook on a sunlit terrace' }
+  if (type === 'how-we-can-help') {
+    result.chapters = props.chapters.map((chapter, index) => ({
+      ...chapter, media: { src: [terrace, dubai, coast][index], alt: '' },
+    }))
+  }
   if (type === 'faq-default') {
     result.items = [
       ...props.items,
@@ -161,7 +166,8 @@ const names = {
   'how-it-works-default': 'Guided screens',
   'how-it-works-list': 'Steps beside artwork',
   'story-default': 'Signed story with artwork',
-  'statement-reveal': 'Two-part reveal',
+  'statement-reveal': 'Part of your team',
+  'how-we-can-help': 'Illustrated chapters',
   'value-summary': 'Three metrics',
   'pricing-banner-default': 'Full-width offer',
   'faq-default': 'Sticky introduction',

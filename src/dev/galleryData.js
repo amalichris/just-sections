@@ -29,6 +29,7 @@ const titles = {
   'benefits-default': 'Feature grid',
   'benefits-showcase': 'Scrolling showcase',
   'benefits-list': 'Benefits list',
+  'how-we-can-help': 'How we can help',
   'how-it-works-default': 'Interactive walkthrough',
   'how-it-works-list': 'Step list',
   'story-default': 'Founder story',
@@ -45,7 +46,7 @@ const titles = {
 
 function category(id) {
   if (id.startsWith('hero-')) return 'Heroes'
-  if (id.startsWith('benefits-')) return 'Features'
+  if (id === 'how-we-can-help' || id.startsWith('benefits-')) return 'Features'
   if (id.startsWith('how-it-works-')) return 'How it works'
   if (/^(story|statement|value)-/.test(id)) return 'Story & proof'
   if (id.startsWith('pricing-')) return 'Pricing & CTAs'

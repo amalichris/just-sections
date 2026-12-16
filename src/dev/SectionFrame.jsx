@@ -62,7 +62,12 @@ export default function SectionFrame() {
       }
     }
     function preventNavigation(event) {
-      if (event.target.closest('a')) event.preventDefault()
+      const link = event.target.closest('a')
+      if (!link) return
+      event.preventDefault()
+      if (link.hash && link.closest('.help__stage')) {
+        document.getElementById(link.hash.slice(1))?.scrollIntoView({ block: 'center' })
+      }
     }
     window.addEventListener('message', receive)
     document.addEventListener('click', preventNavigation, true)
