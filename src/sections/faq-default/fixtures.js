@@ -65,6 +65,18 @@ export default [
     },
   },
   {
+    id: 'linked-answer',
+    label: 'Keyboard access to answer links',
+    note: 'Tab skips the closed answer. Open with Enter and Tab to both links. Close with Space and Tab to the next question.',
+    props: {
+      title: 'Questions answered',
+      items: [
+        { id: 'policies', question: 'Where are the policies?', answer: 'Read the [terms](/terms) and [privacy policy](/privacy).' },
+        ITEMS[0],
+      ],
+    },
+  },
+  {
     id: 'empty-items',
     label: 'Empty items array',
     note: 'An empty array counts as missing. Must render nothing and report it.',

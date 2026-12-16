@@ -1,7 +1,7 @@
 # Default FAQ implementation prompt
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.3`
+- **Revision:** `1.4`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -42,3 +42,5 @@ and retain the stacked layout below 1024px. Verify opening and closing items,
 keyboard focus, header clearance and release at the last divider.
 
 Revision 1.3 supersedes earlier motion guidance. Add fine-pointer icon feedback and a short answer rise synchronized with the disclosure. Keep the existing focus and button semantics. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 1.4 — Keep the answer mounted and inert while collapsed. Tab skips closed links and reaches open links. Retain the labelled region, native trigger and disclosure motion. Underline answer links in body text colour.

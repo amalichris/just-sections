@@ -56,10 +56,10 @@
   min-height: 44px;
   margin-top: 32px;
   padding: 0 24px;
-  border: 1px solid var(--just-color-sienna);
+  border: 1px solid var(--just-color-sienna-solid);
   border-radius: 99px;
-  background: var(--just-color-sienna);
-  box-shadow: 0 0 0 1px var(--just-color-sienna), 0 4px 24px rgb(0 0 0 / 5%);
+  background: var(--just-color-sienna-solid);
+  box-shadow: 0 0 0 1px var(--just-color-sienna-solid), 0 4px 24px rgb(0 0 0 / 5%);
   color: var(--just-color-ivory);
   font-family: var(--just-font-body);
   font-size: 1rem;
@@ -74,9 +74,9 @@
 }
 
 .pricing-banner-default__cta:hover {
-  border-color: color-mix(in srgb, var(--just-color-sienna) 88%, var(--just-color-near-black));
-  background: color-mix(in srgb, var(--just-color-sienna) 88%, var(--just-color-near-black));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--just-color-sienna) 88%, var(--just-color-near-black)), 0 4px 24px rgb(0 0 0 / 5%);
+  border-color: color-mix(in srgb, var(--just-color-sienna-solid) 88%, var(--just-color-near-black));
+  background: color-mix(in srgb, var(--just-color-sienna-solid) 88%, var(--just-color-near-black));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--just-color-sienna-solid) 88%, var(--just-color-near-black)), 0 4px 24px rgb(0 0 0 / 5%);
 }
 
 .pricing-banner-default__cta:focus-visible {

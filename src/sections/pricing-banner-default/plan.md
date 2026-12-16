@@ -1,7 +1,7 @@
 # Pricing banner default plan
 
 - **Section ID:** `pricing-banner-default`
-- **Revision:** `0.9`
+- **Revision:** `0.10`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page acquisition banner; initial JustEjari composition, extended for JustConvert's App Store CTA
 
@@ -76,3 +76,5 @@ The CTA href is page-supplied and this library has no opinion about its value. J
 Add optional `offer` content with a required trial heading, trial description, price, unit and description, along with optional payment terms. In this presentation render the title and CTA on one side and the offer on the other. Stack on small screens. Keep previous card and band layouts when the offer is omitted.
 
 Revision 0.9 supersedes earlier motion guidance. Ease warm charcoal into the dark surface on entry. Maintain text contrast and keep the CTA live. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 0.10 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

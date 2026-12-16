@@ -1,7 +1,7 @@
 # Default how-it-works implementation prompt
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.17`
+- **Revision:** `1.18`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -49,3 +49,5 @@ Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the vi
 Revision 1.16 — Balance the section title. Fit mobile and tablet media to intrinsic proportions, including the 44px inset up to 420px total. Retain the screenshot alignment and provide intrinsic dimensions in page config to reserve space. Check phone, tablet and desktop layouts.
 
 Revision 1.17 — Subscribe to the desktop breakpoint with the shared media query hook. Preserve the server accordion.
+
+Revision 1.18 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

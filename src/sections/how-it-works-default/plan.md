@@ -1,7 +1,7 @@
 # Default how-it-works plan
 
 - **Section ID:** `how-it-works-default`
-- **Revision:** `1.17`
+- **Revision:** `1.18`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page process section; first consumer is the JustEjari page
 
@@ -47,7 +47,7 @@ The section is governed by the approved **Marketing Process Story** landing exte
 | Step description | Inter 16px w400, 1.60 | `oliveGray` | Body Standard |
 | Progress rail (≥1024px) | 2px wide track + 2px fill | Track `borderCream`, fill `sienna` | Left of the step column; the only chromatic accent in the section body. Marks the current step only and cross-fades between segments. |
 | Media panel | — | Full-panel backdrop without an inset or ring. Options include `chianti` (`#8E2441`), `sky` (`#2E74B5`), `cypress` (`#2D6B48`), or `sunflower` (`#E8B314`) backdrop | single 24px radius (Marketing Landing Card Radius). Screenshots are horizontally centred and bottom-aligned so the backdrop remains visible above and to both sides. |
-| CTA | Inter 16px w500, 44px height | `ivory` on `sienna` | Existing intrinsic Sienna Brand Pill |
+| CTA | Inter 16px w500, 44px height | `ivory` on `siennaSolid` | Existing intrinsic Sienna Brand Pill |
 
 Mobile disclosure **reuses the approved Marketing FAQ accordion treatment verbatim** — `borderCream` row dividers, 24px Lucide `Plus` in a 44px hit area, `stoneGray` closed and rotated 45° when open, 200ms `cubic-bezier(0.32, 0.72, 0, 1)` on height and icon rotation, 200ms `ease-out` on opacity, 2px `focusBlue` keyboard outline, 0.97 press scale. The pattern is scoped in `design.md` as "a landing-only control pattern", which is what this is; reusing it beats inventing a second, near-identical control. One deliberate difference: **step 1 is open on first render**, because a process section with everything collapsed shows the visitor nothing.
 
@@ -217,3 +217,5 @@ Revision 1.15 supersedes earlier motion guidance. Fill rail segments from the vi
 Revision 1.16 — Balance the section title. Fit mobile and tablet media to intrinsic proportions, including the 44px inset up to 420px total. Retain the screenshot alignment and provide intrinsic dimensions in page config to reserve space. Check phone, tablet and desktop layouts.
 
 Revision 1.17 — Subscribe to the desktop breakpoint with the shared media query hook. Preserve the server accordion.
+
+Revision 1.18 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

@@ -1,7 +1,7 @@
 # Default FAQ plan
 
 - **Section ID:** `faq-default`
-- **Revision:** `1.3`
+- **Revision:** `1.4`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page FAQ; initial JustEjari preview fixture
 
@@ -55,7 +55,7 @@ The answer height, opacity, and Plus rotation use a 200ms `cubic-bezier(0.32, 0.
 
 ## Accessibility
 
-Use a labelled `section` and `h2`, then an `h3` and native button for every question. Buttons expose `aria-expanded` and `aria-controls`; each answer region is labelled by its question and is `aria-hidden` while collapsed. Buttons support native pointer, Enter, and Space activation, maintain a 44px icon hit area and 72px row target, and show a 2px `focusBlue` outline for keyboard focus.
+Use a labelled `section` and `h2`, then an `h3` and native button for every question. Buttons expose `aria-expanded` and `aria-controls`; each answer region is labelled by its question and is `inert` while collapsed. Buttons support native pointer, Enter, and Space activation, maintain a 44px icon hit area and 72px row target, and show a 2px `focusBlue` outline for keyboard focus.
 
 ## Acceptance checks
 
@@ -85,3 +85,5 @@ and retain the stacked layout below 1024px. Verify opening and closing items,
 keyboard focus, header clearance and release at the last divider.
 
 Revision 1.3 supersedes earlier motion guidance. Add fine-pointer icon feedback and a short answer rise synchronized with the disclosure. Keep the existing focus and button semantics. Check mobile, tablet, desktop and immediate final states with reduced motion.
+
+Revision 1.4 — Keep the answer mounted and inert while collapsed. Tab skips closed links and reaches open links. Retain the labelled region, native trigger and disclosure motion. Underline answer links in body text colour.

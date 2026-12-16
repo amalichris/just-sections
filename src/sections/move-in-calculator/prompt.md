@@ -1,7 +1,7 @@
 # Move-in calculator implementation prompt
 
 - **Section ID:** `move-in-calculator`
-- **Revision:** `1.7`
+- **Revision:** `1.8`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -34,3 +34,5 @@ describes.
 ## Query-safe share URLs (revision 1.7)
 
 The existing absolute shareUrl may include configured query parameters and a fragment. Merge the current estimate parameters with URLSearchParams.set rather than concatenating another question mark. Preserve configured tags and fragments; estimate values replace any defaults. No prop, visible text, style or interaction-signal change. Host configurations own acquisition policy; the section remains provider-neutral. Verify plain URLs and query/fragment fixtures, clipboard success/failure and restored estimate values.
+
+Revision 1.8 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

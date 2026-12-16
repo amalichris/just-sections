@@ -552,13 +552,13 @@
 }
 
 .mic-button--primary {
-  background: var(--just-color-sienna);
+  background: var(--just-color-sienna-solid);
   box-shadow: var(--mic-whisper);
   color: var(--just-color-ivory);
 }
 
 .mic-button--primary:hover {
-  background: color-mix(in srgb, var(--just-color-sienna) 88%, var(--just-color-near-black));
+  background: color-mix(in srgb, var(--just-color-sienna-solid) 88%, var(--just-color-near-black));
 }
 
 .mic-button--sand {

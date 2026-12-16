@@ -1,7 +1,7 @@
 # How it works list plan
 
 - **Section ID:** `how-it-works-list`
-- **Revision:** `0.3`
+- **Revision:** `0.4`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page steps section. First expected consumer is the JustConvert Emirates campaign page (claim mechanics)
 
@@ -71,3 +71,5 @@ Steps are an `ol` with an `h3` per step; the visible `01` label is `aria-hidden`
 - **0.3:** added `mediaOnMobile` and `mediaOnTablet` (user request, 2026-09-19).
 - **0.2:** the photo loses its Ring and sits plainly on the page, following the revised Marketing Split Photo rule (from the `story-default` review, 2026-09-19).
 - The no-photo 624px column was added during implementation: a text-only list across the full 1120px container ran far past a readable measure. Recorded in `surfaces/web.md` in the same change.
+
+Revision 0.4 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

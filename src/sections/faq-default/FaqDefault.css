@@ -144,7 +144,8 @@
 }
 
 .faq-default__answer a {
-  color: var(--just-color-sienna);
+  color: inherit;
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 

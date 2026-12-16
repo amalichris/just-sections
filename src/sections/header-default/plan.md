@@ -1,7 +1,7 @@
 # Default header plan
 
 - **Section ID:** `header-default`
-- **Revision:** `0.17`
+- **Revision:** `0.18`
 - **Status:** Implemented
 - **Products / variants:** Configurable Just landing-page header; initial JustEjari composition, extended for JustConvert's App Store CTA
 
@@ -93,3 +93,5 @@ right over 400ms. Keep focus rings and aria-current independent of hover. Check
 reverse scroll, touch, reduced motion and unchanged mobile navigation.
 
 Revision 0.17 — On split pages crossfade the hero wordmark into the fixed header at the existing threshold. Keep the header accessible while it contains focus. No motion under reduced motion. Reserve a 12px mobile column gap and use 16px side padding on text CTAs below 360px for 320px reflow. Check phone, tablet and desktop layouts.
+
+Revision 0.18 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

@@ -1,7 +1,7 @@
 # How it works list implementation prompt
 
 - **Section ID:** `how-it-works-list`
-- **Revision:** `0.3`
+- **Revision:** `0.4`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -24,3 +24,5 @@
 1. `npm run lint` and `npm run build`.
 2. Review every fixture in `/gallery/how-it-works-list` at 375, 430, 768, 1024 and 1440.
 3. If a decision changes, update both files and increment the shared Revision.
+
+Revision 0.4 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.

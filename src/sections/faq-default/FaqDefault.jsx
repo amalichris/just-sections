@@ -104,7 +104,7 @@ export default function FaqDefault({
                   className="faq-default__answer"
                   role="region"
                   aria-labelledby={questionId}
-                  aria-hidden={!isOpen}
+                  inert={!isOpen}
                 >
                   <div>
                     <p>{renderAnswer(item.answer)}</p>

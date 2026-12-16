@@ -1,7 +1,7 @@
 # Default hero implementation prompt
 
 - **Section ID:** `hero-default`
-- **Revision:** `1.12`
+- **Revision:** `1.13`
 - **Companion plan:** [`plan.md`](plan.md)
 
 ## Preflight
@@ -59,3 +59,5 @@ Add the optional `editorial` layout for a painted banner. Reuse PaintedBanner an
 Revision 1.11 supersedes earlier motion guidance. Reveal painted imagery with shallow scroll depth and stagger explicit headline lines, then supporting copy. Preserve the glass layout. Check mobile, tablet, desktop and immediate final states with reduced motion.
 
 Revision 1.12 — Balance the cover description and editorial heading. Keep explicit line breaks. Overlap the painting fade by one pixel to avoid a compositing seam. Check phone, tablet and desktop layouts.
+
+Revision 1.13 — Use siennaSolid for solid primary button backgrounds, matching borders and rings, and the hover mix. Check ivory label contrast at rest and on hover. Keep all other accent colours unchanged.
