@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.31.0 — 2026-12-16
+
+### Sections
+- Closed FAQ answers are inert, so keyboard navigation skips their links even during collapse. Open answers keep their underlined links and the existing disclosure animation.
+- Solid text buttons in the pricing banner, header, cover hero, both process layouts and move-in calculator now provide 4.72:1 contrast with ivory text. No page config changes are required.
+
+### Tokens
+- Added `--just-color-sienna-solid` (#C24636) for solid web CTAs. The base `--just-color-sienna` accent remains unchanged. Load the updated tokens stylesheet with the sections.
+
 ## v1.30.0 — 2026-12-16
 
 ### Sections
